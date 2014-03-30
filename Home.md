@@ -1,1 +1,10 @@
-Welcome to the leibnitz wiki!
+**Leibnitz** is a simulator of 3D body trajectories with differential equation.
+
+Each body has a position and optionaly a rotation property expressed with differential equations.
+
+* [[Definition file|Definition file]]
+* [[Expression syntax|Expression syntax]]
+
+To run Ratio you need the Java 1.7 runtime environment installed.
+
+The installable application file are available in [[Downloads|Downloads]] section.
