@@ -1,6 +1,6 @@
 **Leibnitz** is a simulator of 3D body trajectories with differential equation.
 
-Each body has a position and optionaly a rotation property expressed with differential equations.
+Each body has a position and optionaly a rotation property expressed by differential equations.
 
 * [[Definition file|Definition file]]
 * [[Expression syntax|Expression syntax]]
