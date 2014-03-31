@@ -52,7 +52,25 @@ If both the location and rotation attributes are delcared a octahedron renders t
 E.g.
 
     <corpe location="r" rotation="q"/>
-  
+
+
+#### Order of functions and variable
+You must care about the order of elements.
+To avoid recursive reference the expression evaluator required that each identifier be declared before referencing it. So only backword references are permitted.
+
+E.g.
+
+**Wrong** order
+
+     <function id="a"> b + 1 </function>
+     <function id="b"> 2 </function>
+
+**Right** order
+
+     <function id="b"> 2 </function>
+     <function id="a"> b + 1 </function>
+
+
 
 ### References
 
