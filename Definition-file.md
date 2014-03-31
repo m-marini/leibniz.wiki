@@ -56,4 +56,4 @@ E.g.
 
 The schema of file definition is in [[schema file|https://github.com/m-marini/leibnitz/tree/master/leibnitz/leibnitz-lib/src/main/resources/leibnitz-2-0-0.xsd]].
 
-Here is a example of a file definition [[file definition|https://github.com/m-marini/leibnitz/tree/master/leibnitz/leibnitz-3d/src/main/java/org/mamrini/leibnitz/j3d]]
+Here is a example of a file definition [[file definition|leibnitz/leibnitz-3d/src/samples/rotazione.xml]]
