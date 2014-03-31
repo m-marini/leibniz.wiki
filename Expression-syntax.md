@@ -1,0 +1,108 @@
+The calculator evaluates the expressions entered by user...
+
+### Composition
+
+You can compose array using the composition binary operator`;`.
+
+### Operator Priorities
+
+The operator priorities from higher to lower are:
+
+- Bracket operators `(` ... `)`
+- Unary oparators `+`, `-`, `I`, `det`, `trans`, `trace`, `inv`, `reduce`, `lcm`, `rank`, `bases`
+- Multiplier operators `*`, `/`
+- Adder operators `+`, `-`
+- Row composition operator `,`
+- Column composition operator `;`
+- Slicing operators `row`, `col`
+
+
+### Syntax
+
+    exp := sum expSuffix
+
+    expSuffix := ';' sum expSuffix
+    expSuffix := EMPTY
+
+    sum := factor sumSuffix
+    sumSuffix := '+' factor sumSuffix
+    sumSuffix := '-' factor sumSuffix
+    sumSuffix := EMPTY
+
+    factor := unary factorSuffix
+    factorSuffix := '*' unary factorSuffix
+    factorSuffix := '/' unary factorSuffix
+    factorSuffix := EMPTY
+
+    unary := '+' unary
+    unary := '-' unary
+    unary := 'tr' unary
+    unary := 'det' unary
+    unary := 'n' unary
+    unary := 'T' unary
+    unary := 'inv' unary
+    unary := 'exp' unary
+    unary := 'sinh' unary
+    unary := 'cosh' unary
+    unary := 'tanh' unary
+    unary := 'sin' unary
+    unary := 'cos' unary
+    unary := 'tan' unary
+    unary := 'asin' unary
+    unary := 'acos' unary
+    unary := 'atan' unary
+    unary := 'log' unary
+    unary := 'sqrt' unary
+    unary := 'cyl' unary
+    unary := 'sphere' unary
+    unary := 'cyl1' unary
+    unary := 'sphere1' unary
+    unary := 'qrot' unary
+    unary := power
+    
+    power := term powerSuffix
+   
+    powerSuffix := '^' term powerSuffix
+    powerSuffix := EMPTY
+
+    term := '(' exp ')'
+    term := '|' exp '|'
+    term := 'I' dimension
+    term := 'e' index
+    term := 'E'
+    term := 'PI'
+    term := id
+    term := number
+ 
+    dimension := digits
+
+    index := digits
+ 
+    id := identifierChar idSuffix
+
+    idSuffix := identifierChar idSuffix
+    idSuffix := EMPTY
+ 
+    number := digits fractOpt exponent
+    number := fract exponent
+ 
+    fract := '.' digits
+
+    fractOpt := '.' digitsOpt
+    fractOpt := EMPTY
+ 
+    exponent := 'e' exponentSuffix
+    exponent := 'E' exponentSuffix
+    exponent := EMPTY
+
+    exponentSuffix := '+' digits
+    exponentSuffix := '-' digits
+    exponentSuffix := digits
+ 
+    digits := digit digitsOpt
+ 
+    digitsOpt := digit digitOpt
+    digitsOpt := EMPTY
+
+    digit := '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+
