@@ -54,6 +54,8 @@ E.g.
     <corpe location="r" rotation="q"/>
   
 
-The schema of file definition is in [[schema file|https://github.com/m-marini/leibnitz/tree/master/leibnitz/leibnitz-lib/src/main/resources/leibnitz-2-0-0.xsd]].
+### References
 
-Here is a example of a file definition [[file definition|https://github.com/m-marini/leibnitz/tree/master/leibnitz/leibnitz-3d/src/samples/rotazione.xml]]
+The schema of file definition is in https://github.com/m-marini/leibnitz/tree/master/leibnitz/leibnitz-lib/src/main/resources/leibnitz-2-0-0.xsd.
+
+Here is an example of a file definition: https://github.com/m-marini/leibnitz/tree/master/leibnitz/leibnitz-3d/src/samples/rotazione.xml.
