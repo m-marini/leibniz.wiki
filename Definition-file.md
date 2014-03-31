@@ -13,7 +13,7 @@ The `id` attribute defines the name of variable while its content declares the e
 
 E.g.
 
-      <variable> id="t"> 3 </variable>
+      <variable id="t"> 3 </variable>
 
 
 #### `function`
@@ -54,6 +54,6 @@ E.g.
     <corpe location="r" rotation="q"/>
   
 
-The schema of file definition is in [[schema file|https://raw.githubusercontent.com/m-marini/leibnitz/master/leibnitz/leibnitz-lib/src/main/resources/leibnitz-2-0-0.xsd]].
+The schema of file definition is in [[schema file|https://github.com/m-marini/leibnitz/tree/master/leibnitz/leibnitz-lib/src/main/resources/leibnitz-2-0-0.xsd]].
 
-Here is a full example of a 
+Here is a example of a file definition [[file definition|https://github.com/m-marini/leibnitz/tree/master/leibnitz/leibnitz-3d/src/main/java/org/mamrini/leibnitz/j3d]]
