@@ -54,9 +54,10 @@ E.g.
     <corpe location="r" rotation="q"/>
 
 
-#### Order of functions and variable
+#### Order of functions and variablea
+
 You must care about the order of elements.
-To avoid recursive reference the expression evaluator required that each identifier be declared before referencing it. So only backword references are permitted.
+To avoid recursive references the expression evaluator requires each identifier be declared before referencing it. So only backword references are permitted.
 
 E.g.
 
