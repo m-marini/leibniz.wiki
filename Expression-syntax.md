@@ -11,13 +11,19 @@ Valid numbers are: `0`, `1`, `1.5` `1e3` `1.25e-3`
 
 ### Function or variable reference
 
-You can refer to a function o variable value typeing the identifer of them (e.g. `speed`, `v1`).
+You can refer to a function o variable value typing the identifer of them (e.g. `speed`, `v1`).
 
 
 ### Predefined numeric constants
 
-There are two reserverd identifiers for numeric constant:
+Two reserverd identifiers are used for numeric constant:
 `PI` is equal to 3.1415... and `E` is equal to 2.71828...
+
+
+### Basis vector
+
+To refer a basis vector you have to type `e` followed by the ordinal number of basis.
+The ordinal number is an integer zero based offset so the first basis vactor is identified by `e0`, the second by `e1` and so on ...
 
 
 ### Composition
