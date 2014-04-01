@@ -43,9 +43,27 @@ E.g `I3` refers the matrix
     0 1 0
     0 0 1
 
+### Module expression
+
+You can compute the module of a vector o a real using the bar operators.
+Let v be a real or vector value, `| v |` expresses the module of `v`.
+The result is a real value computed by the square root of the sum  of the squared vector components.
+Note that the module of real value is the real value itself.
+
+E.g.  `| 1 * e0 + 2 * e1 + 3 * e2 |` results sqrt(1 + 2 * 2 + 3 * 3) = sqrt(14).
+
+
+### Priority expression
+
+As algebraic notation you can change the priority of subexrpession using the brackets operators.
+
+E.g. `( 1 + 2 ) * 3` results 9, `1 + (2 * 3)` results 7
 
 You can compose array using the composition binary operator`;`.
+ 
+E.g.
 
+ 
 ### Operator Priorities
 
 The operator priorities from higher to lower are:
