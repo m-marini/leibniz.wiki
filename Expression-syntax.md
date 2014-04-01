@@ -41,13 +41,19 @@ If both the operands are reals the result is the product of operands.
 
 E.g. `2 * 3` result 6, `6 / 2 `results 3
 
-If an operand is vector and the other is real the result is the vector scaled by real factor
+If an operand is vector and the other is real the result is the vector scaled by real factor.
 
 E.g. `3 * e1` result a vector of 3 lenghts along the `e1` direction.
 
-If both operand is vectors the result is the scalar product of the operands
+If both operands are vectors the result is the scalar product of the operands.
+The operands **must** have the same dimension, see adding operator.
 
-E.g. `e1 * e1` results 1, 'e0 * e1' results 0.
+E.g. `e1 * e1` results 1
+
+If 
+
+### Adding operator
+
 
 
 ### Identity Matrix
