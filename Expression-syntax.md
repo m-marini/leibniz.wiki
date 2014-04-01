@@ -31,6 +31,19 @@ Two reserverd identifiers are used for numeric constant:
 To refer a basis vector you have to type `e` followed by the ordinal number of basis.
 The ordinal number is an integer zero based offset so the first basis vactor is identified by `e0`, the second by `e1` and so on ...
 
+### Products expression
+
+The engine recognizes two binary product operators: the multiplication operator `*` and division operators `/` 
+
+They can apply to most of value type and the results depends on the operand types.
+
+If both the operands are reals the result is the product of operands.
+
+E.g. `2 * 3` result 6, `6 / 2 `results 3
+
+If an operand is vector and the other is real the result is the vector scaled by real factor
+
+E.g. `3 * e1` result a vector of 3 lenghts along the `e1` direction.
 
 ### Identity Matrix
 
