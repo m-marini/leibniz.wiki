@@ -45,6 +45,11 @@ If an operand is vector and the other is real the result is the vector scaled by
 
 E.g. `3 * e1` result a vector of 3 lenghts along the `e1` direction.
 
+If both operand is vectors the result is the scalar product of the operands
+
+E.g. `e1 * e1` results 1, 'e0 * e1' results 0.
+
+
 ### Identity Matrix
 
 To refer an identify matrix type `I` followed by the number of dimensions of the matrix.
