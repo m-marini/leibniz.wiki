@@ -26,7 +26,17 @@ To refer a basis vector you have to type `e` followed by the ordinal number of b
 The ordinal number is an integer zero based offset so the first basis vactor is identified by `e0`, the second by `e1` and so on ...
 
 
-### Composition
+### Identity Matrix
+
+To refer an identify matrix type `I` followed by the number of dimensions of the matrix.
+The number of dimensions is an integer greater then 0.
+
+E.g `I3` refers the matrix
+
+    1 0 0
+    0 1 0
+    0 0 1
+
 
 You can compose array using the composition binary operator`;`.
 
