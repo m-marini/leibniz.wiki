@@ -1,4 +1,10 @@
 The rule to compute the value of the different entities are defined by expressions.
+The engine can manage four type of entities:
+
+* real numbers 
+* vectors
+* quaternions
+* matrixes
 
 Let's start with basic syntax.
 
