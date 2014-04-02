@@ -10,37 +10,36 @@ Let's start with basic syntax.
 
 ### Number literals
 
-To express a numeric value you simply type the value as in standard expoental notation
+To express a numeric value you simply type the value as in standard exponential notation
 
 Valid numbers are: `0`, `1`, `1.5` `1e3` `1.25e-3`
 
 
 ### Function or variable reference
 
-You can refer to a function o variable value typing the identifer of them (e.g. `speed`, `v1`).
+You can refer to a function o variable value typing its identifer (e.g. `speed`, `v1`).
 
 
 ### Predefined numeric constants
 
-Two reserverd identifiers are used for numeric constant:
-`PI` is equal to 3.1415... and `E` is equal to 2.71828...
+Two reserverd identifiers are used for numeric constants: `PI` is equal to 3.1415... and `E` is equal to 2.71828...
 
 
 ### Basis vectors
 
 To refer a basis vector you have to type `e` followed by the ordinal number of basis.
-The ordinal number is an integer zero based offset so the first basis vactor is identified by `e0`, the second by `e1` and so on ...
+The ordinal number is an integer with zero based offset so the first basis vactor is `e0`, the second is `e1` and so on ...
 
 
 ### Vector composition
 
-Because of linear composition of basis vectors you can express any vector using the sum and product operator.
+Because of linear composition of basis vectors you can express any vector using the addition and product operators.
 
-E.g. `2 * e0 + 3 * e1 + 4 * e2` expresses a vector with ( 2, 3, 4 ) components.
+`2 * e0 + 3 * e1 + 4 * e2` expresses a vector whom components are ( 2, 3, 4 ).
 
-The dimension of a vector is the heigher basis vector, so `2 * e0` is a 1-dimension vector, `3 * e2` is 3-dimension vector. Note that `2 * e0 + 0 * e2` is a 3-dimension vector where the second and third component has null value (2, 0, 0), while `2 * e0` is a 1-dimension vector. 
+The dimension of a vector is the heigher dimensions of basis vectors, so `2 * e0` is a 1-dimension vector, `3 * e2` is 3-dimension vector. Note that `2 * e0 + 0 * e2` is a 3-dimension vector where the second and third component has null value (2, 0, 0), while `2 * e0` is a 1-dimension vector. 
 
-The location of a corps is a 3D vector where e0, e1, e2 are (x, y, z) cartesian axes.
+The location of a corps is a 3D vector where the basis component e0, e1, e2 are the Cartesian tern (x, y, z).
 
 
     y = e1 ^
@@ -57,10 +56,10 @@ The location of a corps is a 3D vector where e0, e1, e2 are (x, y, z) cartesian 
 
 ### Matrix composition
 
-You can create matrices using concatenating vector operator `;`.
-The operator concatenates  the right operands to the left operand adding new rows.
+You can create matrices using concatenation operator `;`.
+The operator concatenates  the right operand with left operand adding new rows.
 
-E.g `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0)` result
+E.g `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0)` results
 
     | 1 2 |
     | 3 4 |
@@ -72,13 +71,12 @@ You can concatenate also matrix so `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0); (5 * e0 
     | 5 6 |
     | 7 8 |
 
-Both operand **must** have he same number of columns.
+Both operand **must** have the same number of columns.
 
 
 ### Quaternions
 
-The quaternions are used to express rotation in the 3D space.
-You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle where the length of vector are the angle in radians and the direction is the axis of the rotation (using the right hand rule to define the rotation verso).
+The quaternions are used to express rotation in the 3D space. You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
 
 E.g. `qrot(PI * e2)` is a quaternion represeting a rotation of PI radians along the e2 axis.
 
