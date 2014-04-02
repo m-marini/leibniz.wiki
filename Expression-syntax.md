@@ -26,10 +26,20 @@ Two reserverd identifiers are used for numeric constant:
 `PI` is equal to 3.1415... and `E` is equal to 2.71828...
 
 
-### Basis vector
+### Basis vectors
 
 To refer a basis vector you have to type `e` followed by the ordinal number of basis.
 The ordinal number is an integer zero based offset so the first basis vactor is identified by `e0`, the second by `e1` and so on ...
+
+
+### Vector composition
+
+Because of linear composition of basis vectors you can express any vector using the sum and product operator.
+
+E.g. `2 * e0 + 3 * e1 + 4 * e2` expresses a vector with ( 2, 3, 4 ) components.
+
+The dimension of a vector is the heigher basis vector, so `2 * e0` is a 1-dimension vector, `3 * e2` is 3-dimension vector. Note that `2 * e0 + 0 * e2` is a 3-dimension vector where the second and third component has null value (2, 0, 0), while `2 * e0` is a 1-dimension vector. 
+
 
 ### Products expression
 
