@@ -53,14 +53,12 @@ E.g. `2 * 3` result 6, `6 / 2 `results 3
 
 If an operand is vector and the other is real the result is the vector scaled by real factor.
 
-E.g. `3 * e1` result a vector of 3 lenghts along the `e1` direction.
+E.g. `3 * (2 * e0 + 3 * e1)` result a vector with component ( 6, 3 ) `6 * e0 + 9 * e1`.
 
 If both operands are vectors the result is the scalar product of the operands.
-The operands **must** have the same dimension, see adding operator.
+The operands **must** have the same dimension.
 
-E.g. `e1 * e1` results 1
-
-If 
+E.g. `e1 * e1` results 1, `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
 
 ### Adding operator
 
