@@ -58,6 +58,7 @@ You can concatenate also matrix so `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0); (5 * e0 
     | 5 6 |
     | 7 8 |
 
+Both operand **must** have he same number of columns.
 
 ### Products expression
 
