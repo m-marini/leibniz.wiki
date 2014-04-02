@@ -40,6 +40,20 @@ E.g. `2 * e0 + 3 * e1 + 4 * e2` expresses a vector with ( 2, 3, 4 ) components.
 
 The dimension of a vector is the heigher basis vector, so `2 * e0` is a 1-dimension vector, `3 * e2` is 3-dimension vector. Note that `2 * e0 + 0 * e2` is a 3-dimension vector where the second and third component has null value (2, 0, 0), while `2 * e0` is a 1-dimension vector. 
 
+The location of a corpse is a 3D vector where e0, e1, e2 are (x, y, z) cartesian axis.
+
+
+     y ^
+       |
+       |
+       |
+       |
+       +---------->
+      /           x
+     /
+    V
+    z
+
 
 ### Matrix composition
 
@@ -59,6 +73,14 @@ You can concatenate also matrix so `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0); (5 * e0 
     | 7 8 |
 
 Both operand **must** have he same number of columns.
+
+### Quaternions
+
+The quaternions are used to express rotation in the 3D space.
+They are defined by 4 components (a, b, c, d).
+You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle where the length of vector are the angle in radians and the direction is the axis of te rotation (using the right hand rule to define the rotation verso).
+
+
 
 ### Products expression
 
