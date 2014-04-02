@@ -47,18 +47,28 @@ The engine recognizes two binary product operators: the multiplication operator 
 
 They can apply to most of value type and the results depends on the operand types.
 
+
+#### Product between scalars
+
 If both the operands are reals the result is the product of operands.
 
 E.g. `2 * 3` result 6, `6 / 2 `results 3
+
+#### Product between scalar and vector
 
 If an operand is vector and the other is real the result is the vector scaled by real factor.
 
 E.g. `3 * (2 * e0 + 3 * e1)` result a vector with component ( 6, 3 ) `6 * e0 + 9 * e1`.
 
+#### Product between vectors (scalar product)
+
 If both operands are vectors the result is the scalar product of the operands.
 The operands **must** have the same dimension.
 
 E.g. `e1 * e1` results 1, `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
+
+#### Product between arrays
+
 
 ### Adding operator
 
