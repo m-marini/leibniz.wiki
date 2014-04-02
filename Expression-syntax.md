@@ -41,6 +41,21 @@ E.g. `2 * e0 + 3 * e1 + 4 * e2` expresses a vector with ( 2, 3, 4 ) components.
 The dimension of a vector is the heigher basis vector, so `2 * e0` is a 1-dimension vector, `3 * e2` is 3-dimension vector. Note that `2 * e0 + 0 * e2` is a 3-dimension vector where the second and third component has null value (2, 0, 0), while `2 * e0` is a 1-dimension vector. 
 
 
+### Matrix composition
+
+You can create matrices using concatenating vector operator `;`.
+The operator concatenates  the right operands to the left operand adding columns. 
+
+E.g `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0)` result a matrix
+
+    | 1 2 |
+    | 3 4 |
+
+You can concatenate also matrix so `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0); (5 * e0 + 6 * e1; 7 * e0 + 8 * e0)` results
+
+    | 1 2 5 6|
+    | 3 4 7 8|
+
 ### Products expression
 
 The engine recognizes two binary product operators: the multiplication operator `*` and division operators `/` 
@@ -207,4 +222,3 @@ The operator priorities from higher to lower are:
     digitsOpt := EMPTY
 
     digit := '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
-
