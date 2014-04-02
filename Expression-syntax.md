@@ -74,15 +74,15 @@ You can concatenate also matrix so `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0); (5 * e0 
 
 Both operand **must** have he same number of columns.
 
+
 ### Quaternions
 
 The quaternions are used to express rotation in the 3D space.
-They are defined by 4 components (a, b, c, d).
-You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle where the length of vector are the angle in radians and the direction is the axis of te rotation (using the right hand rule to define the rotation verso).
+You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle where the length of vector are the angle in radians and the direction is the axis of the rotation (using the right hand rule to define the rotation verso).
 
 E.g. `qrot(PI * e2)` is a quaternion represeting a rotation of PI radians along the e2 axis.
 
-The caracteristic of quaternion is that composition of 3D rotations are espressed by the product of single quaternion.
+The property of quaternions is that composition of 3D rotations are espressed by the product of the single rotation quaternions.
 
 E.g. `qrot(PI * e0 + 0 * e2) * qrot(PI * e1 + 0 * e2)` results the quaternion of a rotation of PI radians along e0 axis followed by a rotation of PI radians along e1 axis. 
 
