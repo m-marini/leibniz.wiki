@@ -44,17 +44,20 @@ The dimension of a vector is the heigher basis vector, so `2 * e0` is a 1-dimens
 ### Matrix composition
 
 You can create matrices using concatenating vector operator `;`.
-The operator concatenates  the right operands to the left operand adding columns. 
+The operator concatenates  the right operands to the left operand adding new rows.
 
-E.g `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0)` result a matrix
+E.g `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0)` result
 
     | 1 2 |
     | 3 4 |
 
 You can concatenate also matrix so `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0); (5 * e0 + 6 * e1; 7 * e0 + 8 * e0)` results
 
-    | 1 2 5 6|
-    | 3 4 7 8|
+    | 1 2 |
+    | 3 4 |
+    | 5 6 |
+    | 7 8 |
+
 
 ### Products expression
 
