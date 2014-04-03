@@ -17,7 +17,7 @@ Valid numbers are: `0`, `1`, `1.5` `1e3` `1.25e-3`
 
 ### Function or variable reference
 
-You can refer to a function o variable value typing its identifer (e.g. `speed`, `v1`).
+You can refer to a function o variable value typing its identifer (`speed`, `v1`).
 
 
 ### Predefined numeric constants
@@ -78,11 +78,11 @@ Both operand **must** have the same number of columns.
 
 The quaternions are used to express rotation in the 3D space. You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
 
-E.g. `qrot(PI * e2)` is a quaternion represeting a rotation of PI radians along the e2 axis.
+`qrot(PI * e2)` is a quaternion represeting a rotation of PI radians along the e2 axis.
 
 The property of quaternions is that composition of 3D rotations are espressed by the product of the single rotation quaternions.
 
-E.g. `qrot(PI * e0 + 0 * e2) * qrot(PI * e1 + 0 * e2)` results the quaternion of a rotation of PI radians along e0 axis followed by a rotation of PI radians along e1 axis. 
+`qrot(PI * e0 + 0 * e2) * qrot(PI * e1 + 0 * e2)` results the quaternion of a rotation of PI radians along e0 axis followed by a rotation of PI radians along e1 axis. 
 
 
 ### Products expression
@@ -96,20 +96,20 @@ They can apply to most of value type and the results depends on the operand type
 
 If both the operands are reals the result is the product of operands.
 
-E.g. `2 * 3` result 6, `6 / 2 `results 3
+`2 * 3` result 6, `6 / 2 `results 3
 
 #### Product between scalar and vector
 
 If an operand is vector and the other is real the result is the vector scaled by real factor.
 
-E.g. `3 * (2 * e0 + 3 * e1)` result a vector with component ( 6, 3 ) `6 * e0 + 9 * e1`.
+`3 * (2 * e0 + 3 * e1)` result a vector with component ( 6, 3 ) `6 * e0 + 9 * e1`.
 
 #### Product between vectors (scalar product)
 
 If both operands are vectors the result is the scalar product of the operands.
 The operands **must** have the same dimension.
 
-E.g. `e1 * e1` results 1, `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
+`e1 * e1` results 1, `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
 
 #### Product between arrays
 
@@ -123,11 +123,11 @@ E.g. `e1 * e1` results 1, `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 
 To refer an identify matrix type `I` followed by the number of dimensions of the matrix.
 The number of dimensions is an integer greater then 0.
 
-E.g `I3` refers the matrix
+I3` refers the matrix
 
-    1 0 0
-    0 1 0
-    0 0 1
+    | 1 0 0 |
+    | 0 1 0 |
+    | 0 0 1 |
 
 ### Module expression
 
@@ -136,20 +136,16 @@ Let v be a real or vector value, `| v |` expresses the module of `v`.
 The result is a real value computed by the square root of the sum  of the squared vector components.
 Note that the module of real value is the real value itself.
 
-E.g.  `| 1 * e0 + 2 * e1 + 3 * e2 |` results sqrt(1 + 2 * 2 + 3 * 3) = sqrt(14).
+`| 1 * e0 + 2 * e1 + 3 * e2 |` results sqrt(1 + 2 * 2 + 3 * 3) = sqrt(14).
 
 
 ### Priority expression
 
 As algebraic notation you can change the priority of subexrpession using the brackets operators.
 
-E.g. `( 1 + 2 ) * 3` results 9, `1 + (2 * 3)` results 7
+`( 1 + 2 ) * 3` results 9, `1 + (2 * 3)` results 7
 
-You can compose array using the composition binary operator`;`.
- 
-E.g.
 
- 
 ### Operator Priorities
 
 The operator priorities from higher to lower are:
