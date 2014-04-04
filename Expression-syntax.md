@@ -154,7 +154,16 @@ The operands **must** have the same dimension.
 
 `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
 
-#### Product between vector and matrix
+#### Product between matrix and vector
+
+The product of a matrix by vector result a vector linear composed by matrix components.
+
+`(1 * e0 + 2 * e1; 3 * e0 + 4 * e1) * (5 * e0 + 6 * e1)` results
+
+    | 1 2 | * | 5 | = | 1*5+2*6 | = | 17 |
+    | 3 4 |   | 6 |   | 3*5+4*6 |   | 39 |
+
+The number columns of matrix **must** be equal to the vector dimension. It is not allows to multiply a vector by matrix.
 
 
 #### Product between matrices
