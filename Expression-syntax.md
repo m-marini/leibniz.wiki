@@ -84,7 +84,7 @@ The product of simbols are defined as
 * j * k = -(k * j) = i
 * k * i = -(i * k) = j
 
-The subset of quaternions defined by | Q | = a^2 + b^2 + c^2 + d^2 = 1 are used to express rotations in the 3D space (http://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation). You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
+The subset of quaternions defined by | Q | = a^2 + b^2 + c^2 + d^2 = 1 are used to [[ express rotations | http://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation ]]in the 3D space . You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
 
 `qrot(PI * e2)` is a quaternion represeting a rotation of PI radians along the e2 axis.
 
@@ -145,7 +145,6 @@ If an operand is vector the result is the vector scaled by real factor, if an op
 
 Even if it is allowed to multiply a quaternion by scalar it has no particular sense when they are use to express rotations because the result can fails the equation | Q | = 1.
 
-
 #### Product between vectors (scalar product)
 
 If both operands are vectors the result is the scalar product of the operands.
@@ -164,7 +163,6 @@ The product of a matrix by vector result a vector linear composed by matrix comp
     | 4 5 |           | 4*5+5*6 |   | 50 |
 
 The number columns of matrix **must** be equal to the vector dimension. It is not allows to multiply a vector by matrix.
-
 
 #### Product between matrices
 
@@ -203,7 +201,7 @@ If the right operator is a matrix then a product operation is applied to the lef
 
 ### Inverse expression
 
-You can compute the inverse of a matrix using the `inv(...)` expression.
+You can compute the [[ inverse of a matrix | http://en.wikipedia.org/wiki/Inverse_matrix ]] using the `inv(...)` expression.
 
 `inv( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1)` results
 
@@ -215,12 +213,22 @@ The inverse of scalar x is 1 / x.
 
 ### Transpose expression
 
-The transpose expression T(...) compute the transpose of a matrix
+The [[transpose expression | http://en.wikipedia.org/wiki/Transpose ]] T(...) compute the transpose of a matrix
 
 `T( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1)` results
 
     T | 1 2 | = | 1 3 |
       | 3 4 |   | 2 4 |
+
+
+### Trace expression
+
+The [[trace expression | http://en.wikipedia.org/wiki/Trace_(linear_algebra)]] tr(...) compute the trace of the argument.
+
+`tr( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1)` results
+
+    tr | 1 2 | = 1 + 4 = 5
+       | 3 4 |
 
 
 ### Module expression
