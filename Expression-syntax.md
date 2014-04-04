@@ -181,6 +181,26 @@ The right operands **must** hve the same
 If both operands are quaternions the result is the product of operands. It represents the composition of the rotation of left quanterion and then the rotation of right quaternion. The product of quaternions is not commutative so in general `Q1 * Q2` is not equal to `Q2 * Q1`.
 
 
+### Division expression
+
+You can apply the division operator / to scalar and matrix
+If the right operator is a matrix then a product operation is applied to the left operator by the inverse of right operator.
+
+`6 / 3` results 2
+
+`( e0 + 2 * e1) / 0.5` results `2 * e0 + 4 * e1` vector
+
+`( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1) / 2` results
+
+    | 1 2 | / 2 = | 0.5 1.0 |
+    | 3 4 |       | 1.5 2.0 |
+
+'2 / ( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1)' results
+
+    2 / | 1 2 | = 2 * | -2    1   | = | -4  2 |
+        | 3 4 |       |  1.5 -0.5 |   |  3 -1 |
+
+
 ### Module expression
 
 You can compute the module of a vector o a real using the bar operators.
