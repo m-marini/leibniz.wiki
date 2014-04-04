@@ -195,10 +195,21 @@ If the right operator is a matrix then a product operation is applied to the lef
     | 1 2 | / 2 = | 0.5 1.0 |
     | 3 4 |       | 1.5 2.0 |
 
-'2 / ( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1)' results
+`2 / ( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1)` results
 
     2 / | 1 2 | = 2 * | -2    1   | = | -4  2 |
         | 3 4 |       |  1.5 -0.5 |   |  3 -1 |
+
+### Inverse expression
+
+You can compute the inverse of a matrix using the inv(...) expression.
+
+`inv (( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1)` results
+
+    inv | 1 2 | = | -2    1   |
+        | 3 4 |   |  1.5 -0.5 |
+
+The inverse of scalar x is 1 / x
 
 
 ### Module expression
