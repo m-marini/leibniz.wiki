@@ -252,7 +252,7 @@ You can compute the [[ normalized vector | http://en.wikipedia.org/wiki/Unit_vec
 
 Some common system coordinate transformations are available: `cyl`, `cyl1`, `sphere`, `sphere1`. 
 
-You can convert a vector in [[cylindrical coordinates || http://en.wikipedia.org/wiki/cylinder_coordinates]] into 
+You can convert a vector in [[cylindrical coordinates || http://en.wikipedia.org/wiki/Cylinder_coordinates ]] into 
 Cartesian coordinates using `cyl(...)` expression. The parameter is a 3D vector (r, phi, z), the result is
 (r * cos(phi), r * sin(phi), z).
 
