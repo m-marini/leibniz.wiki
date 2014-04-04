@@ -252,7 +252,7 @@ You can compute the [[ normalized vector | http://en.wikipedia.org/wiki/Unit_vec
 
 Some common system coordinate transformations are available: `cyl`, `cyl1`, `sphere`, `sphere1`. 
 
-You can convert a vector in [[cylindrical coordinates || http://en.wikipedia.org/wiki/Cylinder_coordinates ]] into 
+You can convert a vector in [[cylindrical coordinates | http://en.wikipedia.org/wiki/Cylinder_coordinates ]] into 
 Cartesian coordinates using `cyl(...)` expression. The parameter is a 3D vector (r, phi, z), the result is
 (r * cos(phi), r * sin(phi), z).
 
@@ -263,6 +263,18 @@ The function `cyl1(x)` produce the [[Jacobian | http://en.wikipedia.org/wiki/Jac
     | cos(phi) -r * sin(phi) 0 |
     | sin(phi)  r * cos(phi) 0 |
     | 0         0            1 |
+
+You can convert a vector in [[spherical coordinates | http://en.wikipedia.org/wiki/Spherical_coordinate_system ]] into 
+Cartesian coordinates using `sphere(...)` expression. The parameter is a 3D vector (r, theta, phi), the result is
+( r * sin(theta) * cos(phi), r * sin(theta) * sin(phi), r * cos(theta) ).
+
+`cyl(e0 + PI/4 * e1 + PI/3 * e2)` results `0.353... * e0 + 0.612... * e1 + 0.707... * e2`.
+
+The function `sphere1(x)` produce the [[Jacobian | http://en.wikipedia.org/wiki/Jacobian ]] of spherical transformation in point x. The result is
+
+    | sin(theta) * cos(phi),  r * cos(theta) * cos(phi), -r * sin(theta) * sin(phi) |
+    | sin(theta) * sin(phi),  r * cos(theta) * sin(phi),  r * sin(theta) * cos(phi) |
+    | cos(theta)           , -r * sin(theta),             0                         |
 
 
 ### Module expression
