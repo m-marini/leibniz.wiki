@@ -85,7 +85,7 @@ The product of simbols are defined as
 * j * k = -(k * j) = i
 * k * i = -(i * k) = j
 
-The subset of quaternions defined by | Q | = a^2 + b^2 + c^2 + d^2 = 1) are used to express rotations in the 3D space. You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
+The subset of quaternions defined by | Q | = a^2 + b^2 + c^2 + d^2 = 1 are used to express rotations in the 3D space (http://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation). You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
 
 `qrot(PI * e2)` is a quaternion represeting a rotation of PI radians along the e2 axis.
 
@@ -166,6 +166,10 @@ The right operands **must** hve the same
 
     | 1 2 | * | 4 3 | = | 1*4+2*2 1*3+2*1 | = | 8  5  |
     | 3 4 |   | 2 1 | = | 3*4+4*2 3*3+4*1 |   | 20 13 |
+
+#### Product between quaternions
+
+If both operands are quaternions the result is the product of operands. It represents the composition of the rotation of left quanterion and then the rotation of right quaternion. The product of quaternions is not commutative so in general `Q1 * Q2` is not equal to `Q2 * Q1`.
 
 
 ### Module expression
