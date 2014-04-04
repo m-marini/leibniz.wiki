@@ -241,14 +241,11 @@ The [[determinant of a matrix | http://en.wikipedia.org/wiki/Determinant ]] can 
         | 3 4 |
 
 
-### Module expression
+### Normalized vector  expression
 
-You can compute the module of a vector o a real using the bar operators.
-Let v be a real or vector value, `| v |` expresses the module of `v`.
-The result is a real value computed by the square root of the sum  of the squared vector components.
-Note that the module of real value is the real value itself.
+You can compute the [[ normalized vector | http://en.wikipedia.org/wiki/Unit_vector ]] using `n(...)`.
 
-`| 1 * e0 + 2 * e1 + 3 * e2 |` results sqrt(1 + 2 * 2 + 3 * 3) = sqrt(14).
+`n(e0 + e1)` results `0.707... * e0 + 0.707... e1`.
 
 
 ### Module expression
