@@ -84,7 +84,7 @@ The product of simbols are defined as
 * j * k = -(k * j) = i
 * k * i = -(i * k) = j
 
-The subset of quaternions defined by | Q | = a^2 + b^2 + c^2 + d^2 = 1 are used to [[ express rotations | http://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation ]]in the 3D space . You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
+The subset of quaternions defined by | Q | = a^2 + b^2 + c^2 + d^2 = 1 are used to [[ express rotations | http://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation ]] in the 3D space . You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
 
 `qrot(PI * e2)` is a quaternion represeting a rotation of PI radians along the e2 axis.
 
@@ -229,6 +229,16 @@ The [[trace expression | http://en.wikipedia.org/wiki/Trace_(linear_algebra)]] t
 
     tr | 1 2 | = 1 + 4 = 5
        | 3 4 |
+
+
+### Determinant expression
+
+The [[determinant of a matrix | http://en.wikipedia.org/wiki/Determinant ]] can be express be `det(...)`
+
+`det( 1 * e0 + 2 * e1; 3 * e0 + 4 * e1)` results
+
+    det | 1 2 | = 1*4 - 2*3 = -2
+        | 3 4 |
 
 
 ### Module expression
