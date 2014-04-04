@@ -300,7 +300,7 @@ The function `sphere1(x)` produce the [[Jacobian | http://en.wikipedia.org/wiki/
 
 ### Norm expression
 
-You can compute the [[norm of a vector | http://en.wikipedia.org/wiki/Norm_(mathematics)] o a real using the bar operators.
+You can compute the [[norm of a vector | http://en.wikipedia.org/wiki/Norm_(mathematics)]] or a real using the bar operators.
 Let v be a real or vector value, `| v |` expresses the norm of `v`.
 The result is a real value computed by the square root of the sum  of the squared vector components.
 Note that the norm of real value is the real value itself.
@@ -313,19 +313,6 @@ Note that the norm of real value is the real value itself.
 As algebraic notation you can change the priority of subexrpession using the brackets operators.
 
 `( 1 + 2 ) * 3` results 9, `1 + (2 * 3)` results 7
-
-
-### Operator Priorities
-
-The operator priorities from higher to lower are:
-
-- Bracket operators `(` ... `)`
-- Unary oparators `+`, `-`, `I`, `det`, `trans`, `trace`, `inv`, `reduce`, `lcm`, `rank`, `bases`
-- Multiplier operators `*`, `/`
-- Adder operators `+`, `-`
-- Row composition operator `,`
-- Column composition operator `;`
-- Slicing operators `row`, `col`
 
 
 ### Syntax
