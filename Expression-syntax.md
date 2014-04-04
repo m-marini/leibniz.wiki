@@ -41,7 +41,6 @@ The dimension of a vector is the heigher dimensions of basis vectors, so `2 * e0
 
 The location of a corps is a 3D vector where the basis component e0, e1, e2 are the Cartesian tern (x, y, z).
 
-
     y = e1 ^
            |
            |
@@ -162,6 +161,7 @@ The product of a matrix by vector result a vector linear composed by matrix comp
 
     | 1 2 | * | 5 | = | 1*5+2*6 | = | 17 |
     | 3 4 |   | 6 |   | 3*5+4*6 |   | 39 |
+    | 4 5 |           | 4*5+5*6 |   | 50 |
 
 The number columns of matrix **must** be equal to the vector dimension. It is not allows to multiply a vector by matrix.
 
