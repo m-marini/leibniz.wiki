@@ -85,6 +85,15 @@ The property of quaternions is that composition of 3D rotations are espressed by
 `qrot(PI * e0 + 0 * e2) * qrot(PI * e1 + 0 * e2)` results the quaternion of a rotation of PI radians along e0 axis followed by a rotation of PI radians along e1 axis. 
 
 
+### Add and subtract expression
+
+The two binary operators `+` and `-` are used to express the sum and difference operations. You can add/subtract real to real, vector to vector, matrices to matrices and quaternions to quaternions.
+It is not allowed to add/subtract different operator types.
+In case of vector the final vector has the dimension of the higher dimension operands. In case of matrices the must have the same dimensions both in rows and columns.
+
+`1 + 2` results 3
+
+
 ### Products expression
 
 The engine recognizes two binary product operators: the multiplication operator `*` and division operators `/` 
