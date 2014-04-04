@@ -298,12 +298,12 @@ The function `sphere1(x)` produce the [[Jacobian | http://en.wikipedia.org/wiki/
     | cos(theta)           , -r * sin(theta),             0                         |
 
 
-### Module expression
+### Norm expression
 
-You can compute the module of a vector o a real using the bar operators.
-Let v be a real or vector value, `| v |` expresses the module of `v`.
+You can compute the [[norm of a vector | http://en.wikipedia.org/wiki/Norm_(mathematics)] o a real using the bar operators.
+Let v be a real or vector value, `| v |` expresses the norm of `v`.
 The result is a real value computed by the square root of the sum  of the squared vector components.
-Note that the module of real value is the real value itself.
+Note that the norm of real value is the real value itself.
 
 `| 1 * e0 + 2 * e1 + 3 * e2 |` results sqrt(1 + 2 * 2 + 3 * 3) = sqrt(14).
 
