@@ -39,7 +39,7 @@ Because of linear composition of basis vectors you can express any vector using 
 
 The dimension of a vector is the heigher dimensions of basis vectors, so `2 * e0` is a 1-dimension vector, `3 * e2` is 3-dimension vector. Note that `2 * e0 + 0 * e2` is a 3-dimension vector where the second and third component has null value (2, 0, 0), while `2 * e0` is a 1-dimension vector. 
 
-The location of a corps is a 3D vector where the basis component e0, e1, e2 are the Cartesian tern (x, y, z).
+The location of a corps is a 3D vector where the basis component e0, e1, e2 are the [[ Cartesian tern (x, y, z) | http://en.wikipedia.org/wiki/Cartesian_coordinate_system]].
 
     y = e1 ^
            |
@@ -198,6 +198,27 @@ If the right operator is a matrix then a product operation is applied to the lef
     2 / | 1 2 | = 2 * | -2    1   | = | -4  2 |
         | 3 4 |       |  1.5 -0.5 |   |  3 -1 |
 
+
+### Mathematical functions
+
+Some standard mathematical functions are available:
+
+#### [[ Trigonometric functions | http://en.wikipedia.org/wiki/Trigonometric_functions]]
+
+Here they are `sin`, `cos`, `tan` and the relative inverse functions `asin`, `acos`, `atan`.
+
+#### [[ Hyperbolic_function | http://en.wikipedia.org/wiki/Hyperbolic_function]]
+
+They are: `sinh`, `cosh`, `tanh`.
+
+#### Exponential and logaritmic functions
+
+They are: `exp`, `log`.
+
+#### Square root
+
+It is `sqrt`
+.
 
 ### Inverse expression
 
