@@ -250,15 +250,15 @@ You can compute the [[ normalized vector | http://en.wikipedia.org/wiki/Unit_vec
 
 ### System coordinate transformations
 
-Some common system coordinate transformations are available: cyl, cyl1, sphere, sphere1. 
+Some common system coordinate transformations are available: `cyl`, `cyl1`, `sphere`, `sphere1`. 
 
-You can convert a vector in [[cylinder coordinates || http://en.wikipedia.org/wiki/Cylinder_coordinates]] into 
+You can convert a vector in [[cylindrical coordinates || http://en.wikipedia.org/wiki/cylinder_coordinates]] into 
 Cartesian coordinates using `cyl(...)` expression. The parameter is a 3D vector (r, phi, z), the result is
 (r * cos(phi), r * sin(phi), z).
 
 `cyl(e0 + PI/3 * e1 + 2 * e2)` results `0.5 * e0 + 0.866... * e1 + 2 * e2`.
 
-The function `cyl1(x)` produce [[the Jacobian of cylinder transformation | http://en.wikipedia.org/wiki/Jacobian ]] in point x. The result is
+The function `cyl1(x)` produce the [[Jacobian | http://en.wikipedia.org/wiki/Jacobian ]] of cylindrical transformation in point x. The result is
 
     | cos(phi) -r * sin(phi) 0 |
     | sin(phi)  r * cos(phi) 0 |
