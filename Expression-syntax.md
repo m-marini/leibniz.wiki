@@ -76,7 +76,16 @@ Both operand **must** have the same number of columns.
 
 ### Quaternions
 
-The quaternions are used to express rotation in the 3D space. You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
+The quaternions are algebraic entities represented by four values (a, b, c, d), the math notation used are Q = a + b i + c j + d k where i, j, k are symbols.
+
+The product of simbols are defined as
+
+* i * i = j * j = k * k = -1
+* i * j = -(j * i) = k
+* j * k = -(k * j) = i
+* k * i = -(i * k) = j
+
+The subset of quaternions defined by | Q | = a^2 + b^2 + c^2 + d^2 = 1) are used to express rotations in the 3D space. You can define a quaternion using the function `qrot(x)`. The function converts the 3D vector parameter x into a quaternion, the vector parameter rappresents an angle of the length of vector in radians along the axis of vector direction (using the right hand rule to define the rotation verso).
 
 `qrot(PI * e2)` is a quaternion represeting a rotation of PI radians along the e2 axis.
 
@@ -87,9 +96,10 @@ The property of quaternions is that composition of 3D rotations are espressed by
 
 ### Add and subtract expression
 
-The two binary operators `+` and `-` are used to express the sum and difference operations. You can add/subtract real to real, vector to vector, matrices to matrices and quaternions to quaternions.
-It is not allowed to add/subtract different operator types.
-In case of vector the final vector has the dimension of the higher dimension operands. In case of matrices the must have the same dimensions both in rows and columns.
+The two binary operators `+` and `-` are used to express the sum and difference operations. You can add/subtract real to real, vector to vector, matrices to matrices.
+It is not allowed to add/subtract different operator types. In case of vector the final vector has the dimension of the higher dimension operands. In case of matrices the must have the same dimensions both in rows and columns.
+
+Even if it is allowed to add two quaternions it has no particular sense when they are use to express rotations because the sum can fails the equation | Q | = 1.
 
 `1 + 2` results 3
 
@@ -99,6 +109,7 @@ In case of vector the final vector has the dimension of the higher dimension ope
 
     | 1 2 | + | 2 3 | = | 3 5 |
     | 3 4 |   | 4 5 |   | 7 9 |
+
 
 ### Products expression
 
@@ -138,6 +149,7 @@ I3` refers the matrix
     | 1 0 0 |
     | 0 1 0 |
     | 0 0 1 |
+
 
 ### Module expression
 
