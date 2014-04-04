@@ -211,7 +211,7 @@ Here they are `sin`, `cos`, `tan` and the relative inverse functions `asin`, `ac
 
 They are: `sinh`, `cosh`, `tanh`.
 
-#### [[Exponential |wikipedia.org/wiki/Exponential_function]] and [[logaritmic functions | http://en.wikipedia.org/wiki/Logarithm]]
+#### [[Exponential | http://en.wikipedia.org/wiki/Exponential_function]] and [[logaritmic functions | http://en.wikipedia.org/wiki/Logarithm]]
 
 They are: `exp`, `log`.
 
