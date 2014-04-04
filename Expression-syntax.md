@@ -93,6 +93,12 @@ In case of vector the final vector has the dimension of the higher dimension ope
 
 `1 + 2` results 3
 
+`e0 + e2` results ( 1, 0, 1 ) vector
+
+`(e0 + 2 * e1;3 * e0 + 4 * e1) + (2 * e0 + 3 * e1;4 * e0 + 5 * e1)` results
+
+    | 1 2 | + | 2 3 | = | 3 5 |
+    | 3 4 |   | 4 5 |   | 7 9 |
 
 ### Products expression
 
@@ -121,11 +127,6 @@ The operands **must** have the same dimension.
 `e1 * e1` results 1, `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
 
 #### Product between arrays
-
-
-### Adding operator
-
-
 
 ### Identity Matrix
 
