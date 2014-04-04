@@ -215,10 +215,10 @@ They are: `sinh`, `cosh`, `tanh`.
 
 They are: `exp`, `log`.
 
-#### Square root
+#### [[Square root |http://en.wikipedia.org/wiki/Square_root ]]
 
-It is `sqrt`
-.
+It is `sqrt`.
+
 
 ### Inverse expression
 
