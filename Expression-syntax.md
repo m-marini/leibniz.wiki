@@ -94,12 +94,24 @@ The property of quaternions is that composition of 3D rotations are espressed by
 `qrot(PI * e0 + 0 * e2) * qrot(PI * e1 + 0 * e2)` results the quaternion of a rotation of PI radians along e0 axis followed by a rotation of PI radians along e1 axis. 
 
 
+### Identity Matrix
+
+To refer an identify matrix type `I` followed by the number of dimensions of the matrix.
+The number of dimensions is an integer greater then 0.
+
+I3` refers the matrix
+
+    | 1 0 0 |
+    | 0 1 0 |
+    | 0 0 1 |
+
+
 ### Add and subtract expression
 
 The two binary operators `+` and `-` are used to express the sum and difference operations. You can add/subtract real to real, vector to vector, matrices to matrices.
 It is not allowed to add/subtract different operator types. In case of vector the final vector has the dimension of the higher dimension operands. In case of matrices the must have the same dimensions both in rows and columns.
 
-Even if it is allowed to add two quaternions it has no particular sense when they are use to express rotations because the sum can fails the equation | Q | = 1.
+Even if it is allowed to add two quaternions it has no particular sense when they are use to express rotations because the result can fails the equation | Q | = 1.
 
 `1 + 2` results 3
 
@@ -111,44 +123,56 @@ Even if it is allowed to add two quaternions it has no particular sense when the
     | 3 4 |   | 4 5 |   | 7 9 |
 
 
-### Products expression
+### Product expression
 
-The engine recognizes two binary product operators: the multiplication operator `*` and division operators `/` 
-
-They can apply to most of value type and the results depends on the operand types.
-
+The engine recognizes binary product operator`*`. They can apply to most of value type and the results depends on the operand types.
 
 #### Product between scalars
 
 If both the operands are reals the result is the product of operands.
 
-`2 * 3` result 6, `6 / 2 `results 3
+`2 * 3` result 6
 
-#### Product between scalar and vector
+#### Product between scalar and vector or scalar and matrix
 
-If an operand is vector and the other is real the result is the vector scaled by real factor.
+If an operand is vector the result is the vector scaled by real factor, if an operand is a matrix the result is a scaled matrix.
 
-`3 * (2 * e0 + 3 * e1)` result a vector with component ( 6, 3 ) `6 * e0 + 9 * e1`.
+`3 * (2 * e0 + 3 * e1)` results a vector with component ( 6, 3 ) `6 * e0 + 9 * e1`.
+
+`3 * (1 * e0 + 2 * e1; 3 * e0 + 4 * e1)` results
+
+    3 * | 1 2 | = | 3 6  |
+        | 3 4 |   | 9 12 |
 
 #### Product between vectors (scalar product)
 
 If both operands are vectors the result is the scalar product of the operands.
 The operands **must** have the same dimension.
 
-`e1 * e1` results 1, `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
+`(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
 
-#### Product between arrays
+#### Product between vector and matrix
 
-### Identity Matrix
 
-To refer an identify matrix type `I` followed by the number of dimensions of the matrix.
-The number of dimensions is an integer greater then 0.
+#### Product between matrices
 
-I3` refers the matrix
+If both operands are matrices the result is the matrices product of the operands.
+The right operands **must** hve the same 
 
-    | 1 0 0 |
-    | 0 1 0 |
-    | 0 0 1 |
+`(1 * e0 + 2 * e1;3 * e0 + 4 * e1) * (4 * e0 + 3 * e1;2 * e0 + 1 * e1)` results
+
+    | 1 2 | * | 4 3 | = | 1*4+2*2 1*3+2*1 | = | 8  5  |
+    | 3 4 |   | 2 1 | = | 3*4+4*2 3*3+4*1 |   | 20 13 |
+
+
+### Module expression
+
+You can compute the module of a vector o a real using the bar operators.
+Let v be a real or vector value, `| v |` expresses the module of `v`.
+The result is a real value computed by the square root of the sum  of the squared vector components.
+Note that the module of real value is the real value itself.
+
+`| 1 * e0 + 2 * e1 + 3 * e2 |` results sqrt(1 + 2 * 2 + 3 * 3) = sqrt(14).
 
 
 ### Module expression
