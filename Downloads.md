@@ -17,5 +17,5 @@ You can install it from http://www.oracle.com/technetwork/java/javase/downloads/
 
 ### Downloads
 
-* [`leibnitz-3d-2.0.0.ALPHA-bin.tar.gz`](https://raw.github.com/m-marini/leibnitz/master/leibnitz/downloads/leibnitz-3d-2.0.0.ALPHA-bin.tar.gz)
-* [`leibnitz-3d-2.0.0.ALPHA-bin.zip`](https://raw.github.com/m-marini/leibnitz/master/leibnitz/downloads/leibnitz-3d-2.0.0.ALPHA-bin.zip)
+* [`leibnitz-3d-2.0.0.ALPHA-bin.tar.gz`](https://github.com/m-marini/leibnitz/blob/master/leibnitz/downloads/leibnitz-3d-2.0.0-alpha-bin.tar.gz?raw=true)
+* [`leibnitz-3d-2.0.0.ALPHA-bin.zip`](https://github.com/m-marini/leibnitz/blob/master/leibnitz/downloads/leibnitz-3d-2.0.0-alpha-bin.zip?raw=true)
