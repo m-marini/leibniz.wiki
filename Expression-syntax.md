@@ -144,6 +144,9 @@ If an operand is vector the result is the vector scaled by real factor, if an op
     3 * | 1 2 | = | 3 6  |
         | 3 4 |   | 9 12 |
 
+Even if it is allowed to multiply a quaternion by scalar it has no particular sense when they are use to express rotations because the result can fails the equation | Q | = 1.
+
+
 #### Product between vectors (scalar product)
 
 If both operands are vectors the result is the scalar product of the operands.
