@@ -58,4 +58,4 @@ Finally we have to bind then values to the corpses
     <corpe location="R1" />
     <corpe location="R2" />
 
-See the file leibnitz/leibnitz-3d/src/samples/newton.xml
+See the file https://github.com/m-marini/leibnitz/blob/master/leibnitz/leibnitz-3d/src/samples/newton.xml
