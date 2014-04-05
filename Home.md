@@ -7,7 +7,7 @@ Each body has a position and optionaly a rotation property expressed by differen
 
 ### Examples
 
-* [[Newton law]]
+* [[Newton's law]]
 
 To run Ratio you need the Java 1.7 runtime environment installed.
 
