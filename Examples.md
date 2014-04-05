@@ -11,3 +11,9 @@ A2 = -n(R12) * K * m1 / ( R12 * R12 )
 
 where A1, A2 are the acceleration vectors of corpses, R12 is the vector (R2 - R1), K is a constant (gravity constant).
 
+To define the initial conditions let's impose some constratints.
+
+The center of mass should remains in center of axes (0, 0, 0). That means the linear momentum are zero Q1 + Q2 = m1 * V1 + m2 * V2 = 0.
+ 
+
+The initial velocity
