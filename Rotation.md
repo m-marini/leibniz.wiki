@@ -12,7 +12,7 @@ The angular speed `w` is 2 * P per second along the axis `1 * e0 + 0 * e1 - 1 * 
     <l:function id="axis">1 * e0 + 0 * e1 - 1 * e2</l:function>
     <l:function id="w">omega * n(axis)</l:function>
 
-The instant rotation `qr` is defined as, note the use of product between quaternion to apply the rotation.
+The instant rotation `qr` is defined as, note the use of product between quaternions to apply the rotation.
 
     <l:variable id="qr">q0</l:variable>
     <l:update id="qr">qr * qrot(w * dt)</l:update>
