@@ -8,4 +8,6 @@ x = r * cos(phi)
 
 y = r * sin(phi)
 
-z = -a * r^2 * cos(-
+z = -a * r^2
+
+L'energia cinetica del sistema è data da 
