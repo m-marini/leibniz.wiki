@@ -9,6 +9,7 @@ Each body has a position and optionaly a rotation property expressed by differen
 
 * [[Newton's law]]
 * [[Rotation]]
+* [[Paraboloid]]
 
 To run Ratio you need the Java 1.7 runtime environment installed.
 
