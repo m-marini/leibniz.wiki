@@ -77,4 +77,4 @@ E.g.
 
 The schema of file definition is in https://github.com/m-marini/leibnitz/tree/master/leibnitz-3d/src/main/resources/leibnitz-2-0-0.xsd.
 
-Here is an example of a file definition: https://github.com/m-marini/leibnitz/tree/master/leibnitz-3d/src/samples/rotazione.xml.
+Here is an example of a file definition: https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/src/samples/rotation.xml
