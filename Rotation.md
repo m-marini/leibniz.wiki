@@ -25,4 +25,4 @@ And finally the properties of the corps
 
     <l:corpe location="R" rotation="qr"/>
 
-You can see the sample file in https://github.com/m-marini/leibnitz/blob/master/leibnitz/leibnitz-3d/src/samples/rotation.xml
+You can see the sample file in https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/src/samples/rotation.xml
