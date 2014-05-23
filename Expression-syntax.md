@@ -277,7 +277,7 @@ The [[transpose expression | http://en.wikipedia.org/wiki/Transpose ]] T(...) co
 
 
 Trace expression
-----------------
+================
 
 The [[trace expression | http://en.wikipedia.org/wiki/Trace_(linear_algebra)]] tr(...) compute the trace of the argument.
 
@@ -299,7 +299,7 @@ The [[determinant of a matrix | http://en.wikipedia.org/wiki/Determinant ]] can 
 
 
 Normalized vector expression
-----------------------------
+============================
 
 You can compute the [[ normalized vector | http://en.wikipedia.org/wiki/Unit_vector ]] using `n(...)`.
 
