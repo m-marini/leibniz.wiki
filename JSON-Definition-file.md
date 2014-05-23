@@ -110,4 +110,4 @@ E.g.
     }
 
 
-Here is an example of a file definition: https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/src/samples/newton-json
+Here is an example of a file definition: https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/src/samples/newton.json
