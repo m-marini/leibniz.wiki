@@ -1,48 +1,59 @@
-The rules to compute the trajectories is coded in a XML file definition.
+The rules to compute the trajectories can be coded in a JSON file definition.
 
-#### `definitions`
+The JSON file contains an object with the following attributes
 
-The root element of file definition is `definitions`.
-It containes a list of `function` and/or `variable` elements.
+`defs`
+======
+It containes a list of function or variable objects:
 
-
-#### `variable`
-
-The `variable` element deeclares variable that holds a value changeing during the itreations of computation.
-The `id` attribute defines the name of variable while its content declares the expression for the initial value of variable.
-
-E.g.
-
-      <variable id="t"> 3 </variable>
-
-
-#### `function`
-
-The `function` element declares a function that declare a rule to compute a value during the itreations of computation.
-The `id` attribute defines the namer of function while its content declares the expression for value of function.
+* `id` defines the id of the function or variable
+* `type` can be `var` for variable definition or `func` for function definition
+* `exp` contains the expression
 
 E.g.
 
-      <function id="dt"> 0.1 </function>
+    {
+      "defs" : [ {
+        "id" : "t",
+        "type" : "var",
+        "exp" : "3"
+      }, {
+        "id" : "dt",
+        "type" : "func",
+        "exp" : "0.1"
+      } ],
+      ...
+    }
 
 
-#### `update`
+`update`
+========
 
-After the function and varible declarations there are the `update` elements.
-The `id` attribute defines the name of variable and **must** match a previously declared variable while its content declares the expression for the new value of variable.
+After the function and varible declarations there are the `update` attribute.
+It is a list of definitions that updates the variables on each iteraction.
+The `id` attribute defines the name of variable and **must** match a previously declared variable while the `exp` attribute declares the expression for the new value of variable.
 
 
 E.g.
 
-      <update id="t"> t + dt </update>
+    {
+      ...
+      "update" : [ {
+        "id" : "t",
+        "exp" : "t + dt"
+      ],
+      ......
+    }
 
-#### `corpe`
 
-Finally a list of corpe elements bind each corpe to the value of it state (position/rotation).
-Each element **must** declare a `location` attribute with the name of function or variable.
+`corpe`
+=======
+
+Finally a list of corpe objects bind each corpe to the value of its state (position/rotation).
+Each object **must** declare a `location` attribute with the name of function or variable.
 The location value must be a 3D vector with the x,y,z cartesian coordinate of the location of corpse.
 
-Optionally you can declare a rotation attribute with a the name of function or variable.
+Optionally you can declare a `rotation` attribute with a the name of function or variable.
 The rotation value must be a quaternion with the rotation of corpse.
 
 If only the location attribute is declared a sphere renders the corpe location.
@@ -51,30 +62,52 @@ If both the location and rotation attributes are delcared a octahedron renders t
   
 E.g.
 
-    <corpe location="r" rotation="q"/>
+    {
+      ...
+      "corpe" : [ {
+        "location" : "r",
+        "rotation" : "q"
+      ]
+    }
 
 
-#### Order of functions and variablea
+Order of functions and variables
+================================
 
-You must care about the order of elements.
-To avoid recursive references the expression evaluator requires each identifier be declared before referencing it. So only backword references are permitted.
+You must care about the order of objects.
+To avoid recursive references the expression evaluator requires each identifier be declared before referencing it. So only backward references are permitted.
 
 E.g.
 
 **Wrong** order
 
-     <function id="a"> b + 1 </function>
-     <function id="b"> 2 </function>
+    {
+      "defs": [{
+        "id" : "a",
+        "type" : "func",
+        "exp" : "b + 1"
+      }, {
+        "id" : "b",
+        "type" : "func",
+        "exp" : "2"
+      }],
+      ...
+    }
 
 **Right** order
 
-     <function id="b"> 2 </function>
-     <function id="a"> b + 1 </function>
+    {
+      "defs": [{
+        "id" : "b",
+        "type" : "func",
+        "exp" : "2"
+      }, {
+        "id" : "a",
+        "type" : "func",
+        "exp" : "b + 1"
+      }],
+      ...
+    }
 
 
-
-### References
-
-The schema of file definition is in https://github.com/m-marini/leibnitz/tree/master/leibnitz-3d/src/main/resources/leibnitz-2-0-0.xsd.
-
-Here is an example of a file definition: https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/src/samples/rotation.xml
+Here is an example of a file definition: https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/src/samples/newton-json
