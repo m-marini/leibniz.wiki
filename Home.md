@@ -2,7 +2,8 @@
 
 Each body has a position and optionaly a rotation property expressed by differential equations.
 
-* [[Definition file|Definition file]]
+* [[XML Definition file|XML Definition file]]
+* [[JSON Definition file|JSON Definition file]]
 * [[Expression syntax|Expression syntax]]
 
 ### Examples
