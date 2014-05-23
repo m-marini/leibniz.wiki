@@ -1,6 +1,6 @@
 ### Install Leibnitz application
 
-The latest available release is `leibnitz-3d-2.0.1.ALPHA`
+The latest available release is `leibnitz-3d-2.1.1.ALPHA`
 
 To install the application:
 
@@ -17,5 +17,5 @@ You can install it from http://www.oracle.com/technetwork/java/javase/downloads/
 
 ### Downloads
 
-* [`leibnitz-3d-2.0.1.ALPHA-bin.tar.gz`](https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/downloads/leibnitz-3d-2.0.1-alpha-bin.tar.gz?raw=true)
-* [`leibnitz-3d-2.0.1.ALPHA-bin.zip`](https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/downloads/leibnitz-3d-2.0.1-alpha-bin.zip?raw=true)
+* [`leibnitz-3d-2.1.1.ALPHA-bin.tar.gz`](https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/downloads/leibnitz-3d-2.1.1-alpha-bin.tar.gz?raw=true)
+* [`leibnitz-3d-2.1.1.ALPHA-bin.zip`](https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/downloads/leibnitz-3d-2.1.1-alpha-bin.zip?raw=true)
