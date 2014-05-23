@@ -253,7 +253,7 @@ It is `sqrt`.
 
 
 Inverse expression
-------------------
+==================
 
 You can compute the [[ inverse of a matrix | http://en.wikipedia.org/wiki/Inverse_matrix ]] using the `inv(...)` expression.
 
@@ -266,7 +266,7 @@ The inverse of scalar x is 1 / x.
 
 
 Transpose expression
---------------------
+====================
 
 The [[transpose expression | http://en.wikipedia.org/wiki/Transpose ]] T(...) compute the transpose of a matrix
 
@@ -287,7 +287,8 @@ The [[trace expression | http://en.wikipedia.org/wiki/Trace_(linear_algebra)]] t
        | 3 4 |
 
 
-### Determinant expression
+Determinant expression
+======================
 
 The [[determinant of a matrix | http://en.wikipedia.org/wiki/Determinant ]] can be express be `det(...)`
 
