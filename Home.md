@@ -12,6 +12,6 @@ Each body has a position and optionaly a rotation property expressed by differen
 * [[Rotation]]
 * [[Paraboloid]]
 
-To run Ratio you need the Java 1.7 runtime environment installed.
+To run Leibnitz you need the Java 1.7 runtime environment installed.
 
 The installable application file are available in [[Downloads|Downloads]] section.
