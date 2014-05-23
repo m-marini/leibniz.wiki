@@ -8,30 +8,35 @@ The engine can manage four type of entities:
 
 Let's start with basic syntax.
 
-### Number literals
+Number literals
+===============
 
 To express a numeric value you simply type the value as in standard exponential notation
 
 Valid numbers are: `0`, `1`, `1.5` `1e3` `1.25e-3`
 
 
-### Function or variable reference
+Function or variable reference
+==============================
 
 You can refer to a function o variable value typing its identifer (`speed`, `v1`).
 
 
-### Predefined numeric constants
+Predefined numeric constants
+==============================
 
 Two reserverd identifiers are used for numeric constants: `PI` is equal to 3.1415... and `E` is equal to 2.71828...
 
 
-### Basis vectors
+Basis vectors
+=============
 
 To refer a basis vector you have to type `e` followed by the ordinal number of basis.
 The ordinal number is an integer with zero based offset so the first basis vactor is `e0`, the second is `e1` and so on ...
 
 
-### Vector composition
+Vector composition
+==================
 
 Because of linear composition of basis vectors you can express any vector using the addition and product operators.
 
@@ -53,7 +58,8 @@ The location of a corps is a 3D vector where the basis component e0, e1, e2 are 
      z = e2
 
 
-### Matrix composition
+Matrix composition
+==================
 
 You can create matrices using concatenation operator `;`.
 The operator concatenates  the right operand with left operand adding new rows.
@@ -73,7 +79,8 @@ You can concatenate also matrix so `(1 * e0 + 2 * e1; 3 * e0 + 4 * e0); (5 * e0 
 Both operand **must** have the same number of columns.
 
 
-### Quaternions
+Quaternions
+===========
 
 The quaternions are algebraic entities represented by four values (a, b, c, d), the math notation used are Q = a + b i + c j + d k where i, j, k are symbols.
 
@@ -93,7 +100,8 @@ The property of quaternions is that composition of 3D rotations are espressed by
 `qrot(PI * e0 + 0 * e2) * qrot(PI * e1 + 0 * e2)` results the quaternion of a rotation of PI radians along e0 axis followed by a rotation of PI radians along e1 axis. 
 
 
-### Identity Matrix
+Identity Matrix
+===============
 
 To refer an identify matrix type `I` followed by the number of dimensions of the matrix.
 The number of dimensions is an integer greater then 0.
@@ -105,7 +113,8 @@ I3` refers the matrix
     | 0 0 1 |
 
 
-### Add and subtract expression
+Add and subtract expression
+===========================
 
 The two binary operators `+` and `-` are used to express the sum and difference operations. You can add/subtract real to real, vector to vector, matrices to matrices.
 It is not allowed to add/subtract different operator types. In case of vector the final vector has the dimension of the higher dimension operands. In case of matrices the must have the same dimensions both in rows and columns.
@@ -122,17 +131,22 @@ Even if it is allowed to add two quaternions it has no particular sense when the
     | 3 4 |   | 4 5 |   | 7 9 |
 
 
-### Product expression
+Product expression
+==================
 
 The engine recognizes binary product operator`*`. They can apply to most of value type and the results depends on the operand types.
 
-#### Product between scalars
+
+Product between scalars
+-----------------------
 
 If both the operands are reals the result is the product of operands.
 
 `2 * 3` result 6
 
-#### Product between scalar and vector or scalar and matrix
+
+Product between scalar and vector or scalar and matrix
+------------------------------------------------------
 
 If an operand is vector the result is the vector scaled by real factor, if an operand is a matrix the result is a scaled matrix.
 
@@ -145,14 +159,18 @@ If an operand is vector the result is the vector scaled by real factor, if an op
 
 Even if it is allowed to multiply a quaternion by scalar it has no particular sense when they are use to express rotations because the result can fails the equation | Q | = 1.
 
-#### Product between vectors (scalar product)
+
+Product between vectors (scalar product)
+----------------------------------------
 
 If both operands are vectors the result is the scalar product of the operands.
 The operands **must** have the same dimension.
 
 `(2 * e0 + 3 * e1) * (2 * e0 - 4 * e1)` results 2 * 2 + 3 * (-4) = -8
 
-#### Product between matrix and vector
+
+Product between matrix and vector
+---------------------------------
 
 The product of a matrix by vector result a vector linear composed by matrix components.
 
@@ -164,7 +182,9 @@ The product of a matrix by vector result a vector linear composed by matrix comp
 
 The number columns of matrix **must** be equal to the vector dimension. It is not allows to multiply a vector by matrix.
 
-#### Product between matrices
+
+Product between matrices
+------------------------
 
 If both operands are matrices the result is the matrices product of the operands.
 The right operands **must** hve the same 
@@ -174,12 +194,15 @@ The right operands **must** hve the same
     | 1 2 | * | 4 3 | = | 1*4+2*2 1*3+2*1 | = | 8  5  |
     | 3 4 |   | 2 1 | = | 3*4+4*2 3*3+4*1 |   | 20 13 |
 
-#### Product between quaternions
+
+Product between quaternions
+---------------------------
 
 If both operands are quaternions the result is the product of operands. It represents the composition of the rotation of left quanterion and then the rotation of right quaternion. The product of quaternions is not commutative so in general `Q1 * Q2` is not equal to `Q2 * Q1`.
 
 
-### Division expression
+Division expression
+===================
 
 You can apply the division operator / to scalar and matrix
 If the right operator is a matrix then a product operation is applied to the left operator by the inverse of right operator.
@@ -199,28 +222,38 @@ If the right operator is a matrix then a product operation is applied to the lef
         | 3 4 |       |  1.5 -0.5 |   |  3 -1 |
 
 
-### Mathematical functions
+Mathematical functions
+======================
 
 Some standard mathematical functions are available:
 
-#### [[ Trigonometric functions | http://en.wikipedia.org/wiki/Trigonometric_functions]]
+
+[[ Trigonometric functions | http://en.wikipedia.org/wiki/Trigonometric_functions]]
+-----------------------------------------------------------------------------------
 
 Here they are `sin`, `cos`, `tan` and the relative inverse functions `asin`, `acos`, `atan`.
 
-#### [[ Hyperbolic_function | http://en.wikipedia.org/wiki/Hyperbolic_function]]
+
+[[ Hyperbolic_function | http://en.wikipedia.org/wiki/Hyperbolic_function]]
+---------------------------------------------------------------------------
 
 They are: `sinh`, `cosh`, `tanh`.
 
-#### [[Exponential | http://en.wikipedia.org/wiki/Exponential_function]] and [[logaritmic functions | http://en.wikipedia.org/wiki/Logarithm]]
+
+[[Exponential | http://en.wikipedia.org/wiki/Exponential_function]] and [[logaritmic functions | http://en.wikipedia.org/wiki/Logarithm]]
+-------------------------------------------------------------------------------------------------
 
 They are: `exp`, `log`.
 
-#### [[Square root |http://en.wikipedia.org/wiki/Square_root ]]
+
+[[Square root |http://en.wikipedia.org/wiki/Square_root ]]
+----------------------------------------------------------
 
 It is `sqrt`.
 
 
-### Inverse expression
+Inverse expression
+------------------
 
 You can compute the [[ inverse of a matrix | http://en.wikipedia.org/wiki/Inverse_matrix ]] using the `inv(...)` expression.
 
@@ -232,7 +265,8 @@ You can compute the [[ inverse of a matrix | http://en.wikipedia.org/wiki/Invers
 The inverse of scalar x is 1 / x.
 
 
-### Transpose expression
+Transpose expression
+--------------------
 
 The [[transpose expression | http://en.wikipedia.org/wiki/Transpose ]] T(...) compute the transpose of a matrix
 
@@ -242,7 +276,8 @@ The [[transpose expression | http://en.wikipedia.org/wiki/Transpose ]] T(...) co
       | 3 4 |   | 2 4 |
 
 
-### Trace expression
+Trace expression
+----------------
 
 The [[trace expression | http://en.wikipedia.org/wiki/Trace_(linear_algebra)]] tr(...) compute the trace of the argument.
 
@@ -262,14 +297,16 @@ The [[determinant of a matrix | http://en.wikipedia.org/wiki/Determinant ]] can 
         | 3 4 |
 
 
-### Normalized vector expression
+Normalized vector expression
+----------------------------
 
 You can compute the [[ normalized vector | http://en.wikipedia.org/wiki/Unit_vector ]] using `n(...)`.
 
 `n(e0 + e1)` results `0.707... * e0 + 0.707... e1`.
 
 
-### System coordinate transformations
+System coordinate transformations
+=================================
 
 Some common system coordinate transformations are available: `cyl`, `cyl1`, `sphere`, `sphere1`. 
 
@@ -298,7 +335,8 @@ The function `sphere1(x)` produce the [[Jacobian | http://en.wikipedia.org/wiki/
     | cos(theta)           , -r * sin(theta),             0                         |
 
 
-### Norm expression
+Norm expression
+===============
 
 You can compute the [[norm of a vector | http://en.wikipedia.org/wiki/Norm_(mathematics)]] or a real using the bar operators.
 Let v be a real or vector value, `| v |` expresses the norm of `v`.
@@ -308,14 +346,16 @@ Note that the norm of real value is the real value itself.
 `| 1 * e0 + 2 * e1 + 3 * e2 |` results sqrt(1 + 2 * 2 + 3 * 3) = sqrt(14).
 
 
-### Priority expression
+Priority expression
+===================
 
 As algebraic notation you can change the priority of subexrpession using the brackets operators.
 
 `( 1 + 2 ) * 3` results 9, `1 + (2 * 3)` results 7
 
 
-### Syntax
+Syntax
+======
 
     exp := sum expSuffix
 
