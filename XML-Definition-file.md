@@ -1,14 +1,14 @@
 The rules to compute the trajectories is coded in a XML file definition.
 
 `definitions`
-=============
+-------------
 
 The root element of file definition is `definitions`.
 It containes a list of `function` and/or `variable` elements.
 
 
 `variable`
-==========
+----------
 
 The `variable` element deeclares variable that holds a value changeing during the itreations of computation.
 The `id` attribute defines the name of variable while its content declares the expression for the initial value of variable.
@@ -19,7 +19,7 @@ E.g.
 
 
 `function`
-==========
+----------
 
 The `function` element declares a function that declare a rule to compute a value during the itreations of computation.
 The `id` attribute defines the namer of function while its content declares the expression for value of function.
@@ -30,7 +30,7 @@ E.g.
 
 
 `update`
-========
+--------
 
 After the function and varible declarations there are the `update` elements.
 The `id` attribute defines the name of variable and **must** match a previously declared variable while its content declares the expression for the new value of variable.
@@ -41,7 +41,7 @@ E.g.
       <update id="t"> t + dt </update>
 
 `corpe`
-=======
+-------
 
 Finally a list of corpe elements bind each corpe to the value of it state (position/rotation).
 Each element **must** declare a `location` attribute with the name of function or variable.
