@@ -3,7 +3,8 @@ The rules to compute the trajectories can be coded in a JSON file definition.
 The JSON file contains an object with the following attributes
 
 `defs`
-======
+------
+
 It containes a list of function or variable objects:
 
 * `id` defines the id of the function or variable
@@ -27,7 +28,7 @@ E.g.
 
 
 `update`
-========
+--------
 
 After the function and varible declarations there are the `update` attribute.
 It is a list of definitions that updates the variables on each iteraction.
@@ -47,7 +48,7 @@ E.g.
 
 
 `corpe`
-=======
+-------
 
 Finally a list of corpe objects bind each corpe to the value of its state (position/rotation).
 Each object **must** declare a `location` attribute with the name of function or variable.
