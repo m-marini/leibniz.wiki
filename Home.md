@@ -6,7 +6,8 @@ Each body has a position and optionaly a rotation property expressed by differen
 * [[JSON Definition file|JSON Definition file]]
 * [[Expression syntax|Expression syntax]]
 
-### Examples
+Examples
+========
 
 * [[Newton's law]]
 * [[Rotation]]
