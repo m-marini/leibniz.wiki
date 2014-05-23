@@ -1,4 +1,5 @@
-### Orbits
+Orbits
+======
 
 Let's have two corpses P1 and P2 with `m1` and `m2` mass. Let `R1` and `R2` be the vectors rappresenting the locations
  and `V1`, `V2` the vectors of velocities of the corpses.
