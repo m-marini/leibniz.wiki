@@ -357,90 +357,91 @@ As algebraic notation you can change the priority of subexrpession using the bra
 
 Syntax
 ======
+```
+exp := sum expSuffix
 
-    exp := sum expSuffix
+expSuffix := ';' sum expSuffix
+expSuffix := EMPTY
 
-    expSuffix := ';' sum expSuffix
-    expSuffix := EMPTY
+sum := factor sumSuffix
+sumSuffix := '+' factor sumSuffix
+sumSuffix := '-' factor sumSuffix
+sumSuffix := EMPTY
 
-    sum := factor sumSuffix
-    sumSuffix := '+' factor sumSuffix
-    sumSuffix := '-' factor sumSuffix
-    sumSuffix := EMPTY
+factor := unary factorSuffix
+factorSuffix := '*' unary factorSuffix
+factorSuffix := '/' unary factorSuffix
+factorSuffix := EMPTY
 
-    factor := unary factorSuffix
-    factorSuffix := '*' unary factorSuffix
-    factorSuffix := '/' unary factorSuffix
-    factorSuffix := EMPTY
-
-    unary := '+' unary
-    unary := '-' unary
-    unary := 'tr' unary
-    unary := 'det' unary
-    unary := 'n' unary
-    unary := 'T' unary
-    unary := 'inv' unary
-    unary := 'exp' unary
-    unary := 'sinh' unary
-    unary := 'cosh' unary
-    unary := 'tanh' unary
-    unary := 'sin' unary
-    unary := 'cos' unary
-    unary := 'tan' unary
-    unary := 'asin' unary
-    unary := 'acos' unary
-    unary := 'atan' unary
-    unary := 'log' unary
-    unary := 'sqrt' unary
-    unary := 'cyl' unary
-    unary := 'sphere' unary
-    unary := 'cyl1' unary
-    unary := 'sphere1' unary
-    unary := 'qrot' unary
-    unary := power
+unary := '+' unary
+unary := '-' unary
+unary := 'tr' unary
+unary := 'det' unary
+unary := 'n' unary
+unary := 'T' unary
+unary := 'inv' unary
+unary := 'exp' unary
+unary := 'sinh' unary
+unary := 'cosh' unary
+unary := 'tanh' unary
+unary := 'sin' unary
+unary := 'cos' unary
+unary := 'tan' unary
+unary := 'asin' unary
+unary := 'acos' unary
+unary := 'atan' unary
+unary := 'log' unary
+unary := 'sqrt' unary
+unary := 'cyl' unary
+unary := 'sphere' unary
+unary := 'cyl1' unary
+unary := 'sphere1' unary
+unary := 'qrot' unary
+unary := power
     
-    power := term powerSuffix
+power := term powerSuffix
    
-    powerSuffix := '^' term powerSuffix
-    powerSuffix := EMPTY
+powerSuffix := '^' term powerSuffix
+powerSuffix := EMPTY
 
-    term := '(' exp ')'
-    term := '|' exp '|'
-    term := 'I' dimension
-    term := 'e' index
-    term := 'E'
-    term := 'PI'
-    term := id
-    term := number
+term := '(' exp ')'
+term := '|' exp '|'
+term := 'I' dimension
+term := 'e' index
+term := 'E'
+term := 'PI'
+term := id
+term := number
  
-    dimension := digits
+dimension := digits
 
-    index := digits
+index := digits
  
-    id := identifierChar idSuffix
+id := identifierChar idSuffix
 
-    idSuffix := identifierChar idSuffix
-    idSuffix := EMPTY
+idSuffix := identifierChar idSuffix
+idSuffix := EMPTY
  
-    number := digits fractOpt exponent
-    number := fract exponent
+number := digits fractOpt exponent
+number := fract exponent
  
-    fract := '.' digits
+fract := '.' digits
 
-    fractOpt := '.' digitsOpt
-    fractOpt := EMPTY
+fractOpt := '.' digitsOpt
+fractOpt := EMPTY
  
-    exponent := 'e' exponentSuffix
-    exponent := 'E' exponentSuffix
-    exponent := EMPTY
+exponent := 'e' exponentSuffix
+exponent := 'E' exponentSuffix
+exponent := EMPTY
 
-    exponentSuffix := '+' digits
-    exponentSuffix := '-' digits
-    exponentSuffix := digits
+exponentSuffix := '+' digits
+exponentSuffix := '-' digits
+exponentSuffix := digits
  
-    digits := digit digitsOpt
+digits := digit digitsOpt
  
-    digitsOpt := digit digitOpt
-    digitsOpt := EMPTY
+digitsOpt := digit digitOpt
+digitsOpt := EMPTY
 
-    digit := '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+digit := '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+```
