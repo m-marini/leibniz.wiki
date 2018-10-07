@@ -303,14 +303,6 @@ The `max(...)` returns the maximum components value of a vector or matrix.
 E.g.
 `max(1,2,3)` result `3`
 
-## Absolute expression
-
-You can compute the [absolute value](https://en.wikipedia.org/wiki/Absolute_value) of a number with `abs(...)`.
-
-E.g.
-`abs(-3)` results `3`.
-
-
 ## Norm expression
 
 You can compute the [norm of a vector](http://en.wikipedia.org/wiki/Norm_(mathematics) ) or a real using the bar operators.
@@ -406,7 +398,6 @@ unary := 'sphere1' unary
 unary := 'qrot' unary
 unary := 'min' unary
 unary := 'max' unary
-unary := 'abs' unary
 unary := power
 
 power := term powerSuffix
