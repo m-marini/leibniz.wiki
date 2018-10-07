@@ -316,7 +316,9 @@ E.g.
 You can compute the [norm of a vector](http://en.wikipedia.org/wiki/Norm_(mathematics) ) or a real using the bar operators.
 Let `v` be a real or vector value, `| v |` expresses the norm of `v`.
 The result is a real value computed by the square root of the sum  of the squared vector components.
-Note that the norm of real value is the real value itself.
+Note that the norm of real value is the positive real value itself.
+
+`| -1 |` results `1`
 
 `| 1, 2, 3 |` results `sqrt(1 + 2 * 2 + 3 * 3) = sqrt(14)`.
 
