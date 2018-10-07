@@ -294,12 +294,22 @@ You can compute the [normalized vector](http://en.wikipedia.org/wiki/Unit_vector
 ### Min, Max
 
 The `min(...)` returns the minimum components value of a vector or matrix.
+
 E.g.
 `min(1,2,3)` result `1`
 
 The `max(...)` returns the maximum components value of a vector or matrix.
+
 E.g.
 `max(1,2,3)` result `3`
+
+## Absolute expression
+
+You can compute the [absolute value](https://en.wikipedia.org/wiki/Absolute_value) of a number with `abs(...)`.
+
+E.g.
+`abs(-3)` results `3`.
+
 
 ## Norm expression
 
@@ -394,6 +404,7 @@ unary := 'sphere1' unary
 unary := 'qrot' unary
 unary := 'min' unary
 unary := 'max' unary
+unary := 'abs' unary
 unary := power
 
 power := term powerSuffix
