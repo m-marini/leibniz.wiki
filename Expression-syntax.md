@@ -351,7 +351,7 @@ As algebraic notation you can change the priority of subexrpession using the bra
 `( 1 + 2 ) * 3` results 9, `1 + (2 * 3)` results 7
 
 
-## Syntax
+## BNF Syntax
 
 ```
 <exp> ::= <sum> [ <expSuffix> ]
@@ -385,12 +385,12 @@ As algebraic notation you can change the priority of subexrpession using the bra
 <exponentSuffix> ::= [ + | - ] <digits>
  
 <digits> ::= <digit> [ <digits> ]
+<digit> := <0...9>
 
-digit := 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 <id> ::= <identifierChar> [ <idSuffix> ]
 
 <idSuffix> ::= <identifierPostChar> [ <idSuffix> ]
-<identifierChar> ::= a...z | A...Z
+<identifierChar> ::= <a...z> | <A...Z> | _
 <identifierPostChar> := <identifierChar> | <digit>
 
 ```
