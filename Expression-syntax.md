@@ -365,9 +365,8 @@ As algebraic notation you can change the priority of subexrpession using the bra
 <factorSuffix> := * | / <unary> <factorSuffix>
 
 <unary> ::= [ <unaryOps> ]' <pow>
-
 <unaryOps> ::= <unaryOp> [ <unaryOps> ]
-<unaryOps> ::= + | - | tr | det | n | T | inv | exp | sinh | cosh | tanh | sin | cos | tan | asin | acos | atan | log | sqrt | cyl | sphere | cyl1 | sphere1 | qrot | min | max
+<unaryOp> ::= + | - | tr | det | n | T | inv | exp | sinh | cosh | tanh | sin | cos | tan | asin | acos | atan | log | sqrt | cyl | sphere | cyl1 | sphere1 | qrot | min | max
 
 <pow> ::= <term> [ <powerSuffix> ]
 
