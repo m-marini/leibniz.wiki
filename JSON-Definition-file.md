@@ -1,114 +1,104 @@
-The rules to compute the trajectories can be coded in a JSON file definition.
+The rules to compute the trajectories is coded in a JSON file definition.
 
-The JSON file contains an object with the following attributes
+The JSON file contains an object with the following properties
 
-`defs`
-------
+## `funcs`
 
-It containes a list of function or variable objects:
-
-* `id` defines the id of the function or variable
-* `type` can be `var` for variable definition or `func` for function definition
-* `exp` contains the expression
+It defines the functions used in the definitions.
+It is dictionary of variables with the expression of the values.
+In each expression you can refers to other function definitions or status variables, but there must not be cycle references.
 
 E.g.
+```json
+"function" : {
+    "p0": "ex + v * dt",
+    "v": "0.5, 0.2, 0.3"
+}
+```
 
-    {
-      "defs" : [ {
-        "id" : "t",
-        "type" : "var",
-        "exp" : "3"
-      }, {
-        "id" : "dt",
-        "type" : "func",
-        "exp" : "0.1"
-      } ],
-      ...
-    }
+## `initialStatus`
 
-
-`update`
---------
-
-After the function and varible declarations there are the `update` attribute.
-It is a list of definitions that updates the variables on each iteraction.
-The `id` attribute defines the name of variable and **must** match a previously declared variable while the `exp` attribute declares the expression for the new value of variable.
-
+It defines the status variables of the system with their initial values.
+It is dictionary of variables with the expression of the values.
+In each expression you can refers to function definitions or other status variables, but there must not be cycle references.
 
 E.g.
+```json
+"initialStatus" : {
+    "t": "0",
+    "v": "ex"
+}
+```
 
-    {
-      ...
-      "update" : [ {
-        "id" : "t",
-        "exp" : "t + dt"
-      ],
-      ......
-    }
+## `transition`
 
+It defines the functions to change the status when time elapses.
+It is dictionary of variables with the expression of the new values.
+Each definitions **must** be defined in the `initialStatus` properties and the expression **must** produce a value of the same type of `initialStatus` definition. The expression can referes to functions or status variable.
+A reference to a status variable produces always the current status value of the variable, so it does not produce cycle references.
 
-`corpe`
--------
+E.g.
+```json
+"transition": {
+  "t": "t + dt",
+  "p": "p + v * dt"
+}
+```
 
-Finally a list of corpe objects bind each corpe to the value of its state (position/rotation).
-Each object **must** declare a `location` attribute with the name of function or variable.
-The location value must be a 3D vector with the x,y,z cartesian coordinate of the location of corpse.
+## `bodies`
 
-Optionally you can declare a `rotation` attribute with a the name of function or variable.
+Finally a list of body objects bind each corpe to the value of its state (position/rotation).
+
+It is an array of body definitions
+Each object **must** declares a `position` property with a vector 3D expression value
+and optionally a `rotation` property with a quaternion expression value for the rotation.
 The rotation value must be a quaternion with the rotation of corpse.
-
-If only the location attribute is declared a sphere renders the corpe location.
-
-If both the location and rotation attributes are delcared a octahedron renders the corpse.
+If only the position property is declared a sphere is rendered for the body.
+If both the position and rotation properties are declared a octahedron is rendered for the body.
   
 E.g.
+```json
+"bodies":[
+  {
+    "position": "V0",
+    "rotation": "rot"
+  },
+  {
+    "position": "ex",
+  }
+]
+```
 
-    {
-      ...
-      "corpe" : [ {
-        "location" : "r",
-        "rotation" : "q"
-      ]
-    }
+## Example
+A system with a body fixed at the origin rotate by 90 degree around the z axis and a body in a circular trajectory of radius `r` on the plane x,y at angular speed of `rpm` root per minutes.
 
-
-Order of functions and variables
-================================
-
-You must care about the order of objects.
-To avoid recursive references the expression evaluator requires each identifier be declared before referencing it. So only backward references are permitted.
-
-E.g.
-
-**Wrong** order
-
-    {
-      "defs": [{
-        "id" : "a",
-        "type" : "func",
-        "exp" : "b + 1"
-      }, {
-        "id" : "b",
-        "type" : "func",
-        "exp" : "2"
-      }],
-      ...
-    }
-
-**Right** order
-
-    {
-      "defs": [{
-        "id" : "b",
-        "type" : "func",
-        "exp" : "2"
-      }, {
-        "id" : "a",
-        "type" : "func",
-        "exp" : "b + 1"
-      }],
-      ...
-    }
-
-
-Here is an example of a file definition: https://github.com/m-marini/leibnitz/blob/master/leibnitz-3d/src/samples/newton.json
+```
+{
+  "initialStatus": {
+    angle: "0"
+  },
+  "transition": {
+    "angle": "angle + da"
+  },
+  "funcs": {
+    "r": "1",
+    "rpm": "60", 
+    "w": "rpm * 2 * PI / 60",
+    "da": "w * dt",
+    "x": "r * sin(angle)",
+    "y": "r * cos(angle)",
+    "A": "x, y, 0"
+  },
+  "bodies": [{
+    position: "0, 0, 0",
+    rotation: "qrot:(ez*PI/2)"
+  },{
+    position: "A",
+  }
+}
+```
+Here are the list of predefined system definitions:
+- [Sample definition](https://github.com/m-marini/leibniz/blob/master/public/sample1.json): 3 fixed bodies, 1 circular bodies, 1 rotating body,
+- [3 Bodies](https://github.com/m-marini/leibniz/blob/master/public/bodies3.json): 3 bodies interecting with gravity law.
+- [Solaris](https://github.com/m-marini/leibniz/blob/master/public/bodies3.json): Earth - Sun trajectories under gravity law with time accelerated to 1 second per month.
+- [Selene](https://github.com/m-marini/leibniz/blob/master/public/bodies3.json): Moon - Earth trajectories  under gravity law with time accelerated to 1 second per days.
