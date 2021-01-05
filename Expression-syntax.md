@@ -50,15 +50,12 @@ The dimension of a vector is the heigher dimensions of basis vectors, so `2 * e0
 The location of a corps is a 3D vector where the basis component e0, e1, e2 are the [[ Cartesian tern (x, y, z) | http://en.wikipedia.org/wiki/Cartesian_coordinate_system]].
 ```
     ey = e1 ^
-           |
-           |
-           |
-           |
+           |   ^ ez = e2
+           |  / 
+           | /
+           |/
            +---------->
-          /           ex = e0
-         /
-        V
-     ez = e2
+                      ex = e0
 ```
 
 ## Matrix composition
@@ -357,92 +354,43 @@ As algebraic notation you can change the priority of subexrpession using the bra
 ## Syntax
 
 ```
-exp := sum expSuffix
+<exp> ::= <sum> [ <expSuffix> ]
 
-expSuffix := ';' sum expSuffix
-expSuffix := EMPTY
+<expSuffix> ::= , <sum> [ <expSuffix> ]
 
-sum := factor sumSuffix
-sumSuffix := '+' factor sumSuffix
-sumSuffix := '-' factor sumSuffix
-sumSuffix := EMPTY
+<sum> ::= <factor> [ <sumSuffix> ]
+<sumSuffix> ::= + | -  <factor> [ sumSuffix ]
 
-factor := unary factorSuffix
-factorSuffix := '*' unary factorSuffix
-factorSuffix := '/' unary factorSuffix
-factorSuffix := EMPTY
+<factor> ::= <unary> <factorSuffix>
+<factorSuffix> := * | / <unary> <factorSuffix>
 
-unary := '+' unary
-unary := '-' unary
-unary := 'tr' unary
-unary := 'det' unary
-unary := 'n' unary
-unary := 'T' unary
-unary := 'inv' unary
-unary := 'exp' unary
-unary := 'sinh' unary
-unary := 'cosh' unary
-unary := 'tanh' unary
-unary := 'sin' unary
-unary := 'cos' unary
-unary := 'tan' unary
-unary := 'asin' unary
-unary := 'acos' unary
-unary := 'atan' unary
-unary := 'log' unary
-unary := 'sqrt' unary
-unary := 'cyl' unary
-unary := 'sphere' unary
-unary := 'cyl1' unary
-unary := 'sphere1' unary
-unary := 'qrot' unary
-unary := 'min' unary
-unary := 'max' unary
-unary := power
+<unary> ::= [ <unaryOps> ]' <pow>
 
-power := term powerSuffix
+<unaryOps> ::= <unaryOp> [ <unaryOps> ]
+<unaryOps> ::= + | - | tr | det | n | T | inv | exp | sinh | cosh | tanh | sin | cos | tan | asin | acos | atan | log | sqrt | cyl | sphere | cyl1 | sphere1 | qrot | min | max
 
-powerSuffix := '^' term powerSuffix
-powerSuffix := EMPTY
+<pow> ::= <term> [ <powerSuffix> ]
 
-term := '(' exp ')'
-term := '|' exp '|'
-term := 'I' dimension
-term := 'e' index
-term := 'E'
-term := 'PI'
-term := id
-term := number
+<powerSuffix> ::= ^ <term> [<powerSuffix> ]
+
+<term> ::= [ <number> | <baseVector> | <identityMatrix> | <constant> | <id> | <bracket> | <module> ]
+<baseVector> ::= ex | ey | ez | e <digits>
+<identityMatrix> ::= I <digits>
+<constant> ::= e | PI
+<bracket> ::= ( <exp> )
+<module> ::= '|' <exp> '|'
  
-dimension := digits
+<number> ::= <digits> ['.' <digitsOpt>] [<exponent>]
+<exponent> ::= e | E <exponentSuffix>
+<exponentSuffix> ::= [ + | - ] <digits>
+ 
+<digits> ::= <digit> [ <digits> ]
 
-index := digits
- 
-id := identifierChar idSuffix
+digit := 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+<id> ::= <identifierChar> [ <idSuffix> ]
 
-idSuffix := identifierChar idSuffix
-idSuffix := EMPTY
- 
-number := digits fractOpt exponent
-number := fract exponent
- 
-fract := '.' digits
+<idSuffix> ::= <identifierPostChar> [ <idSuffix> ]
+<identifierChar> ::= a...z | A...Z
+<identifierPostChar> := <identifierChar> | <digit>
 
-fractOpt := '.' digitsOpt
-fractOpt := EMPTY
- 
-exponent := 'e' exponentSuffix
-exponent := 'E' exponentSuffix
-exponent := EMPTY
-
-exponentSuffix := '+' digits
-exponentSuffix := '-' digits
-exponentSuffix := digits
- 
-digits := digit digitsOpt
- 
-digitsOpt := digit digitOpt
-digitsOpt := EMPTY
-
-digit := '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
 ```
