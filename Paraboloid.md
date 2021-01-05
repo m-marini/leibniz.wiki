@@ -67,18 +67,3 @@ Therefore
     "position": "R"
   }
 ```
-    <function id="dr2">- r * (4 * a^2 * dr^2 - w^2 - 2 * a * g) / (4 * a^2 * r^2) + 1)</function>
-    <function id="dw">-2 * w  * dr / r</function>
-
-    <update id="dr">dr + dr2 * dt</update>
-    <update id="w">w + dw * dt</update>
-    <update id="r">r + dr * dt</update>
-    <update id="phi">phi + w * dt</update>
-
-    <function id="x">r * cos(phi)</function>
-    <function id="z">r * sin(phi)</function>
-    <function id="y">-a * r^2</function>
-
-    <function id="R">x * e0 + y * e1 + z * e2</function>
-
-    <corps location="R"/>
