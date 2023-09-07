@@ -1,5 +1,7 @@
 # Expression syntax
 
+_**Supported from yaml file version 0.2**_
+
 The rule to compute the value of the different entities are defined by expressions.
 The engine can manage four type of entities:
 
@@ -405,6 +407,9 @@ As algebraic notation you can change the priority of subexrpession using the bra
 
 <idSuffix> ::= <identifierPostChar> [ <idSuffix> ]
 <identifierChar> ::= <a...z> | <A...Z> | _
-<identifierPostChar> := <identifierChar> | <digit>
+<identifierPostChar> ::= <identifierChar> | <digit>
 
 ```
+
+---
+_Release 2.1.0_
