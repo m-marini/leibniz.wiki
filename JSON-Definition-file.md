@@ -98,7 +98,7 @@ A system with a body fixed at the origin rotate by 90 degree around the z axis a
 }
 ```
 Here are the list of predefined system definitions:
-- [Sample definition](https://github.com/m-marini/leibniz/blob/master/public/sample1.json): 3 fixed bodies, 1 circular bodies, 1 rotating body,
-- [3 Bodies](https://github.com/m-marini/leibniz/blob/master/public/bodies3.json): 3 bodies interecting with gravity law.
-- [Solaris](https://github.com/m-marini/leibniz/blob/master/public/bodies3.json): Earth - Sun trajectories under gravity law with time accelerated to 1 second per month.
-- [Selene](https://github.com/m-marini/leibniz/blob/master/public/bodies3.json): Moon - Earth trajectories  under gravity law with time accelerated to 1 second per days.
+- [Sample definition](https://github.com/m-marini/leibniz/blob/master/public/sample1.yml): 3 fixed bodies, 1 circular bodies, 1 rotating body,
+- [3 Bodies](https://github.com/m-marini/leibniz/blob/master/public/bodies3.yml): 3 bodies interecting with gravity law.
+- [Solaris](https://github.com/m-marini/leibniz/blob/master/public/solaris.yml): Earth - Sun trajectories under gravity law with time accelerated to 1 second per month.
+- [Selene](https://github.com/m-marini/leibniz/blob/master/public/selene.yml): Moon - Earth trajectories  under gravity law with time accelerated to 1 second per days.
