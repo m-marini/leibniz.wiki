@@ -175,18 +175,28 @@ The operands **must** have the same dimension.
 
 `(2, 3) * (2 , -4)` results `2 * 2 + 3 * (-4) = -8`
 
-### Product between matrix and vector
+### Product between vectors (scalar product)
 
-The product of a matrix by vector result a vector linear composed by matrix components.
+If both operands are vectors the result is the scalar product of the operands.
+The operands **must** have the same dimension.
 
-`((1, 3, 4), (2, 4, 5)) * (5, 6)` results
+`(2, 3) * (2 , -4)` results `2 * 2 + 3 * (-4) = -8`
+
+### Cross product between vector3
+
+The cross product of two vector3s results a vector3 composed by:
+
 ```
-| 1 2 | * | 5 | = | 1*5+2*6 | = | 17 |
-| 3 4 |   | 6 |   | 3*5+4*6 |   | 39 |
-| 4 5 |           | 4*5+5*6 |   | 50 |
-````
-
-The number columns of matrix **must** be equal to the vector dimension. It is not allows to multiply a vector by matrix.
+| a0 |   | b0 |   | a1 * b2 - a2 * b1 |
+| a1 | @ | b1 | = | a3 * b0 - a0 * b3 |
+| a2 |   | b3 |   | a1 * b2 - a2 * b1 |
+```
+E.g. `(1, 0, 0) @ (0, 3, 0)` results:
+```
+| 0 * 3 - 0 * 0 |   | 0 |
+| 0 * 0 - 0 * 1 | = | 0 |
+| 1 * 3 - 0 * 0 | = | 3 |
+```
 
 ### Product between matrices
 
@@ -202,6 +212,11 @@ Left operand  **must** have the same columns number of right operand rows number
 ### Product between quaternions
 
 If both operands are quaternions the result is the product of operands. It represents the composition of the rotation of left quanterion and then the rotation of right quaternion. The product of quaternions is not commutative so in general `Q1 * Q2` is not equal to `Q2 * Q1`.
+
+
+### Product between quaternion and vector
+
+If the first operand is quaternion and the second operand is a vector3 the result is the vector3 rotated by quaternion rotation.
 
 
 ## Division expression
@@ -362,7 +377,7 @@ As algebraic notation you can change the priority of subexrpession using the bra
 <sumSuffix> ::= + | -  <factor> [ sumSuffix ]
 
 <factor> ::= <unary> <factorSuffix>
-<factorSuffix> := * | / <unary> <factorSuffix>
+<factorSuffix> := * | @ | / <unary> <factorSuffix>
 
 <unary> ::= [ <unaryOps> ]' <pow>
 <unaryOps> ::= <unaryOp> [ <unaryOps> ]
